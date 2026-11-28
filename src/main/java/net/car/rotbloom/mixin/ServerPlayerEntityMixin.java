@@ -2,6 +2,7 @@ package net.car.rotbloom.mixin;
 
 import com.mojang.authlib.GameProfile;
 import net.car.rotbloom.Rotbloom;
+import net.car.rotbloom.command.GhostToggle;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LightningEntity;
 import net.minecraft.entity.player.PlayerEntity;
@@ -31,8 +32,10 @@ public abstract class ServerPlayerEntityMixin extends PlayerEntity {
 
     @ModifyVariable(method = "onDeath", at = @At(value = "INVOKE_ASSIGN", target = "Lnet/minecraft/entity/damage/DamageTracker;getDeathMessage()Lnet/minecraft/text/Text;"), index = 3)
     private Text eplayers$modifyDeathMessage(Text value) {
-        if (Rotbloom.bannedUuids.contains(this.getUuid())) {
-            return (Text) Text.EMPTY;
+        if (GhostToggle.isGhost) {
+            if (Rotbloom.bannedUuids.contains(this.getUuid())) {
+                return (Text) Text.EMPTY;
+            }
         }
         return value;
     }

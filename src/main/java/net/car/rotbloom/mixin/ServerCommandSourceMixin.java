@@ -3,6 +3,7 @@ package net.car.rotbloom.mixin;
 import com.google.common.collect.Lists;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import net.car.rotbloom.Rotbloom;
+import net.car.rotbloom.command.GhostToggle;
 import net.minecraft.client.gui.screen.multiplayer.MultiplayerScreen;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.command.GiveCommand;
@@ -24,8 +25,10 @@ public class ServerCommandSourceMixin {
     private Collection<String> eplayers$dontGetAllPlayersArgType(Collection<String> original) {
         List<String> list = Lists.newArrayList();
         for(ServerPlayerEntity playerListEntry : this.server.getPlayerManager().getPlayerList()) {
-            if(Rotbloom.bannedUuids.contains(playerListEntry.getUuid()))
-                list.add(String.valueOf(playerListEntry.getName()));
+            if (GhostToggle.isGhost) {
+                if(Rotbloom.bannedUuids.contains(playerListEntry.getUuid()))
+                    list.add(String.valueOf(playerListEntry.getName()));
+            }
         }
         original.removeAll(list);
         return original;

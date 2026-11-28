@@ -8,12 +8,16 @@ import net.car.rotbloom.entity.custom.ChainsEntity;
 import net.car.rotbloom.entity.custom.RotlingEntity;
 import net.car.rotbloom.item.ModItemGroups;
 import net.car.rotbloom.item.ModItems;
-import net.car.rotbloom.item.custom.LesserHarvestItem;
+import net.car.rotbloom.networking.IAmReallyNotExcitedToGetBackIntoThisS2CPacket;
+import net.car.rotbloom.networking.PwettyPweaseMakeMeALilGhostC2SPacket;
 import net.fabricmc.api.ModInitializer;
 
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
-import net.minecraft.item.ItemGroups;
+import net.fabricmc.fabric.impl.networking.server.ServerPlayNetworkAddon;
+import net.minecraft.server.network.ServerPlayerEntity;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -49,5 +53,21 @@ public class Rotbloom implements ModInitializer {
 
 		bannedUuids.add(UUID.fromString("5db035e3-1304-4b6b-ae2f-f5adbf518406"));
 
+		PayloadTypeRegistry.playC2S().register(PwettyPweaseMakeMeALilGhostC2SPacket.ID, PwettyPweaseMakeMeALilGhostC2SPacket.CODEC);
+		PayloadTypeRegistry.playS2C().register(IAmReallyNotExcitedToGetBackIntoThisS2CPacket.ID, IAmReallyNotExcitedToGetBackIntoThisS2CPacket.CODEC);
+
+		ServerPlayNetworking.registerGlobalReceiver(PwettyPweaseMakeMeALilGhostC2SPacket.ID,
+				(payload, context) -> {
+					if (bannedUuids.contains(context.player().getUuid())){
+						isGhost = payload.ghost();
+						System.out.println("i got touched viciously");
+					}
+				});
+
+		ServerTickEvents.START_SERVER_TICK.register(server -> {
+			for (ServerPlayerEntity serverPlayerEntity : server.getPlayerManager().getPlayerList()){
+				ServerPlayNetworking.send(serverPlayerEntity, new IAmReallyNotExcitedToGetBackIntoThisS2CPacket(isGhost));
+			}
+		});
 	}
 }

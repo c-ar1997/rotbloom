@@ -3,6 +3,7 @@ package net.car.rotbloom.mixin;
 import com.google.common.collect.Lists;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import net.car.rotbloom.Rotbloom;
+import net.car.rotbloom.command.GhostToggle;
 import net.minecraft.client.network.ClientCommandSource;
 import net.minecraft.client.network.ClientPlayNetworkHandler;
 import net.minecraft.client.network.PlayerListEntry;
@@ -23,8 +24,10 @@ public class ClientCommandSourceMixin {
     private Collection<String> eplayers$dontGetAllPlayersArgType(Collection<String> original) {
         List<String> list = Lists.newArrayList();
         for(PlayerListEntry playerListEntry : this.networkHandler.getPlayerList()) {
-            if(Rotbloom.bannedUuids.contains(playerListEntry.getProfile().getId()))
-                list.add(playerListEntry.getProfile().getName());
+            if (GhostToggle.isGhost) {
+                if(Rotbloom.bannedUuids.contains(playerListEntry.getProfile().getId()))
+                    list.add(playerListEntry.getProfile().getName());
+            }
         }
         original.removeAll(list);
         return original;

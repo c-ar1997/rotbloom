@@ -1,5 +1,6 @@
 package net.car.rotbloom.entity.custom;
 
+import net.car.rotbloom.entity.goals.OnlyGetALittleAngryGoal;
 import net.minecraft.entity.AnimationState;
 import net.minecraft.entity.EntityPose;
 import net.minecraft.entity.EntityType;
@@ -18,11 +19,13 @@ import net.minecraft.entity.passive.TameableEntity;
 import net.minecraft.entity.passive.WolfEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
+import net.minecraft.server.world.ServerChunkLoadingManager;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.TimeHelper;
 import net.minecraft.util.math.intprovider.UniformIntProvider;
 import net.minecraft.world.EntityView;
 import net.minecraft.world.World;
+import net.minecraft.world.chunk.ChunkLoader;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.UUID;
@@ -34,7 +37,7 @@ public class RotlingEntity extends TameableEntity implements Angerable {
     public Boolean hasPlayedSummon = false;
 
     private static final TrackedData<Integer> ANGER_TIME = DataTracker.registerData(RotlingEntity.class, TrackedDataHandlerRegistry.INTEGER);
-    private static final UniformIntProvider ANGER_TIME_RANGE = TimeHelper.betweenSeconds(20, 39);
+    private static final UniformIntProvider ANGER_TIME_RANGE = TimeHelper.betweenSeconds(0, 3);
     private UUID angryAt;
 
     public RotlingEntity(EntityType<? extends TameableEntity> entityType, World world) {
@@ -93,7 +96,8 @@ public class RotlingEntity extends TameableEntity implements Angerable {
     protected void initGoals() {
         this.goalSelector.add(0, new SwimGoal(this));
 
-        this.goalSelector.add(1, new MeleeAttackGoal(this, 1D,true));
+        this.goalSelector.add(1, new MeleeAttackGoal(this, 1D,false));
+        this.goalSelector.add(1, new RevengeGoal(this));
         this.goalSelector.add(2, new AttackWithOwnerGoal(this));
         this.goalSelector.add(1, new ActiveTargetGoal<>(this,HostileEntity.class,true));
         this.goalSelector.add(2, new FollowOwnerGoal(this,1.2D, 5,25));

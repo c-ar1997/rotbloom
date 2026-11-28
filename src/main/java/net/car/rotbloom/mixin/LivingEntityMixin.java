@@ -1,7 +1,8 @@
 package net.car.rotbloom.mixin;
 
-import com.llamalad7.mixinextras.injector.WrapWithCondition;
+import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import net.car.rotbloom.Rotbloom;
+import net.car.rotbloom.command.GhostToggle;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
@@ -29,12 +30,23 @@ public abstract class LivingEntityMixin extends Entity {
 
 
     @WrapWithCondition(method = "tickStatusEffects", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;addParticle(Lnet/minecraft/particle/ParticleEffect;DDDDDD)V"))
-    private boolean eplayers$dontSpawnEffectParticles(World world, ParticleEffect particleEffect, double a, double b, double c, double d, double e, double f) {
-        return !((LivingEntity)(Object) this instanceof PlayerEntity player && Rotbloom.bannedUuids.contains(player.getUuid()));
+    private boolean rotbloom$potionsArentRealIfYouBelieveEnough(World world, ParticleEffect particleEffect, double a, double b, double c, double d, double e, double f) {
+        return !((LivingEntity) (Object) this instanceof PlayerEntity player && Rotbloom.bannedUuids.contains(player.getUuid()) && Rotbloom.isGhost);
     }
     @Inject(method = "canTarget(Lnet/minecraft/entity/LivingEntity;)Z", at = @At("HEAD"), cancellable = true)
-    private void eplayers$canTarget(LivingEntity entity, CallbackInfoReturnable<Boolean> cir) {
-        if(entity instanceof PlayerEntity player &&  Rotbloom.bannedUuids.contains(player.getUuid()))
+    private void rotbloom$canTarget(LivingEntity entity, CallbackInfoReturnable<Boolean> cir) {
+        if(entity instanceof PlayerEntity player &&  Rotbloom.bannedUuids.contains(player.getUuid()) && Rotbloom.isGhost){
             cir.setReturnValue(false);
+        }
     }
+
+    @WrapWithCondition(method = "pushAwayFrom", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;pushAwayFrom(Lnet/minecraft/entity/Entity;)V"))
+    protected boolean rotbloom$hashtagskinnyqueen(Entity instance, Entity entity){
+        if((instance instanceof PlayerEntity || entity instanceof PlayerEntity) && !(Rotbloom.bannedUuids.contains(entity.getUuid()) || Rotbloom.bannedUuids.contains(instance.getUuid()))){
+            return !Rotbloom.isGhost;
+        }
+        return true;
+    }
+
+    // thank you pookie crab for letting me plagiarize ALLLLLLLLLLLLL ur code
 }

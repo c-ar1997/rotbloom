@@ -2,12 +2,14 @@ package net.car.rotbloom.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import net.car.rotbloom.Rotbloom;
+import net.car.rotbloom.command.GhostToggle;
 import net.minecraft.client.gui.hud.PlayerListHud;
 import net.minecraft.client.network.PlayerListEntry;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -24,9 +26,10 @@ public abstract class PlayerListHudMixin {
     // tbh idk why i even bothered to try this thing up here im just keeping it to remind me of my failures
     @ModifyReturnValue(method = "collectPlayerEntries", at = @At("RETURN"))
     private List<PlayerListEntry> innominepatrisetfiliietspiritussancti (List<PlayerListEntry> original) {
-        return original.stream()
+        if (GhostToggle.isGhost) return original.stream()
                 .filter(entry -> !Rotbloom.bannedUuids.contains(entry.getProfile().getId()))
                 .collect(Collectors.toList());
+        return new ArrayList<>(original);
     }
 
 }
