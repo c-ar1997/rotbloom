@@ -16,6 +16,14 @@ repositories {
 	// Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
 	// See https://docs.gradle.org/current/userguide/declaring_repositories.html
 	// for more information about repositories.
+	maven {
+		name = "Figura Maven Release"
+		url = uri("https://maven.figuramc.org/releases")
+	}
+	maven {
+		name = "Figura Maven Snapshots"
+		url = uri("https://maven.figuramc.org/snapshots")
+	}
 }
 
 fabricApi {
@@ -32,6 +40,8 @@ dependencies {
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	// figura. Fuck you FIGURAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+	modImplementation("org.figuramc:figura-fabric:$figura_version+$minecraft_version")
 	
 }
 

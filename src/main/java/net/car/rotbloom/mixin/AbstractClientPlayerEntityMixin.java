@@ -10,6 +10,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
+import org.figuramc.figura.model.rendering.AvatarRenderer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -30,6 +31,7 @@ public abstract class AbstractClientPlayerEntityMixin extends PlayerEntity {
         }
         return super.shouldRender(cameraX, cameraY, cameraZ);
     }
+
     @Override
     public boolean shouldRenderName() {
         return !Rotbloom.bannedUuids.contains(this.getUuid()) && RotbloomClient.isghost;

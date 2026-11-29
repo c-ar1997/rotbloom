@@ -31,12 +31,12 @@ public abstract class  PlayerManagerMixin {
 
     @Shadow @Final private List<ServerPlayerEntity> players;
     @WrapWithCondition(method = "onPlayerConnect", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/PlayerManager;broadcast(Lnet/minecraft/text/Text;Z)V"))
-    private boolean eplayers$playerLeave(PlayerManager manager, Text text, boolean bl, ClientConnection connection, ServerPlayerEntity player) {
+    private boolean rotbloom$playerLeave(PlayerManager manager, Text text, boolean bl, ClientConnection connection, ServerPlayerEntity player) {
         if (GhostToggle.isGhost) return !Rotbloom.bannedUuids.contains(player.getUuid());
         return true;
     }
     @Inject(method = "broadcast(Lnet/minecraft/text/Text;Ljava/util/function/Function;Z)V", at = @At("HEAD"), cancellable = true)
-    private void eplayers$actuallyDontBroadcast(Text message, Function<ServerPlayerEntity, Text> playerMessageFactory, boolean bl, CallbackInfo ci) {
+    private void rotbloom$actuallyDontBroadcast(Text message, Function<ServerPlayerEntity, Text> playerMessageFactory, boolean bl, CallbackInfo ci) {
         if (message.getContent() instanceof TranslatableTextContent transCon) {
             String Key = transCon.getKey();
             Optional<Object> texts = Arrays.stream(transCon.getArgs()).filter(obj -> obj instanceof Text text).findFirst();
@@ -46,7 +46,7 @@ public abstract class  PlayerManagerMixin {
         }
     }
     @Inject(method = "Lnet/minecraft/server/PlayerManager;broadcast(Lnet/minecraft/network/message/SignedMessage;Lnet/minecraft/server/network/ServerPlayerEntity;Lnet/minecraft/network/message/MessageType$Parameters;)V", at = @At("HEAD"), cancellable = true)
-    private void eplayers$noBroadcasty(SignedMessage message, ServerPlayerEntity sender, MessageType.Parameters params, CallbackInfo ci) {
+    private void rotbloom$noBroadcasty(SignedMessage message, ServerPlayerEntity sender, MessageType.Parameters params, CallbackInfo ci) {
         if (message.getContent().getString().startsWith("/")) return;
         if (sender == null) return;
         if (GhostToggle.isGhost) if (Rotbloom.bannedUuids.contains(sender.getUuid())) {
@@ -54,7 +54,7 @@ public abstract class  PlayerManagerMixin {
         }
     }
     @ModifyReturnValue(method = "getPlayerNames", at = @At("RETURN"))
-    private String[] eplayers$dontGetAllPlayersArgType(String[] original) {
+    private String[] rotbloom$dontGetAllPlayersArgType(String[] original) {
         for (int i = 0; i < this.players.size(); ++i) {
             if (GhostToggle.isGhost) if (!Rotbloom.bannedUuids.contains(this.players.get(i).getGameProfile().getId())) {
                 original[i] = this.players.get(i).getGameProfile().getName();

@@ -42,10 +42,6 @@ public class RotbloomClient implements ClientModInitializer {
                 ClientPlayNetworking.send(new PwettyPweaseMakeMeALilGhostC2SPacket(!Rotbloom.isGhost));
                 System.out.println("touches you viciously");
             }
-
-            if(minecraftClient.player != null && isghost && Rotbloom.bannedUuids.contains(minecraftClient.player.getUuid()) && minecraftClient.attackCooldown != 0){
-                ClientPlayNetworking.send(new PwettyPweaseMakeMeALilGhostC2SPacket(false));
-            }
         });
 
     }

@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(InGameHud.class)
 public class InGameHudMixin {
     @WrapWithCondition(method = "renderCrosshair", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/DrawContext;drawGuiTexture(Lnet/minecraft/util/Identifier;IIII)V", ordinal = 1))
-    private boolean kromium$iAmNotHereYuukiIsJustSchizo(DrawContext instance, Identifier texture, int x, int y, int width, int height){
+    private boolean kromium$iAintHereUrJustSchizo(DrawContext instance, Identifier texture, int x, int y, int width, int height){
         if(MinecraftClient.getInstance().targetedEntity != null && MinecraftClient.getInstance().targetedEntity instanceof PlayerEntity player && Rotbloom.bannedUuids.contains(player.getUuid()) && RotbloomClient.isghost){
             return false;
         }

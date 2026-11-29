@@ -22,7 +22,7 @@ public class ServerCommandSourceMixin {
     @Shadow @Final private MinecraftServer server;
 
     @ModifyReturnValue(method = "getPlayerNames", at = @At("RETURN"))
-    private Collection<String> eplayers$dontGetAllPlayersArgType(Collection<String> original) {
+    private Collection<String> rotbloom$dontGetAllPlayersArgType(Collection<String> original) {
         List<String> list = Lists.newArrayList();
         for(ServerPlayerEntity playerListEntry : this.server.getPlayerManager().getPlayerList()) {
             if (GhostToggle.isGhost) {
