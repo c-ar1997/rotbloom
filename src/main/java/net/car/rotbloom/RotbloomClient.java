@@ -60,7 +60,7 @@ public class RotbloomClient implements ClientModInitializer {
             }
 
 
-            if (!isTranslated && (cronometer.readTicks() - lastCharEdit) >= 2L){
+            if (!isTranslated && (cronometer.readTicks() - lastCharEdit) >= 5L){
                 lastCharEdit = cronometer.readTicks();
                 for (int j = 0; j < i; j++) {
                     currentUntranslated.setCharAt(charPosArray[j], currentTranslated.charAt(charPosArray[j]));

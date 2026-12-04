@@ -18,7 +18,10 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Random;
 import java.util.stream.IntStream;
+
+import static net.car.rotbloom.RotbloomClient.untranslated;
 
 public class RuneBlock extends WallSignBlock {
     public RuneBlock(WoodType woodType, Settings settings) {
@@ -30,16 +33,39 @@ public class RuneBlock extends WallSignBlock {
         return "poopoo penis";
     }
 
+    public void shuffleArray(int[] ar){
+        Random rand = new Random();
+        for (int i = ar.length - 1; i > 0; i--){
+            int index = rand.nextInt(i + 1);
+            int a = ar[index];
+            ar[index] = ar[i];
+            ar[i] = a;
+        }
+    }
+
     @Override
     protected ItemActionResult onUseWithItem(ItemStack stack, BlockState state, World world, BlockPos pos, PlayerEntity player, Hand hand, BlockHitResult hit) {
         if (stack.isOf(ModItems.RUNE_TRANSLATOR)){
-            stack.set(ModComponents.IS_READING, true);
-            if (world.isClient()){
-                world.playSound(player,player.getBlockPos(), ModSounds.TRANSLATOR_READ, SoundCategory.PLAYERS,1f, 1f);
-                RuneBlockEntity rune = (RuneBlockEntity)world.getBlockEntity(pos);
-                RotbloomClient.charPosArray = IntStream.range(0,(rune.getFrontText().getMessage(rune.getLine(),false).getString().length())).toArray();
+            if (!Boolean.TRUE.equals(stack.get(ModComponents.IS_READING))){
+                stack.set(ModComponents.IS_READING, true);
+                if (world.isClient()){
+                    world.playSound(player,player.getBlockPos(), ModSounds.TRANSLATOR_READ, SoundCategory.PLAYERS,1f, 1f);
+                    RuneBlockEntity rune = (RuneBlockEntity)world.getBlockEntity(pos);
+                    int[] charAr = IntStream.range(0,(rune.getFrontText().getMessage(rune.getLine(),false).getString().length())).toArray();
+                    shuffleArray(charAr);
+                    RotbloomClient.charPosArray = charAr;
+                    int currentStringLength = rune.getFrontText().getMessage(rune.getLine(),false).getString().length();
+                    String currentTranslated = rune.getFrontText().getMessage(rune.getLine(),false).getString();
+                    String currentUntranslatedString = untranslated.substring(0,currentStringLength);
+                    StringBuilder currentUntranslated = new StringBuilder(currentUntranslatedString);
+                    RotbloomClient.currentTranslated = currentTranslated;
+                    RotbloomClient.currentUntranslatedString = currentUntranslatedString;
+                    RotbloomClient.currentUntranslated = currentUntranslated;
+                    RotbloomClient.isTranslated = false;
+                    RotbloomClient.i = 0;
+                }
+                return ItemActionResult.SUCCESS;
             }
-             return ItemActionResult.SUCCESS;
         }
         return super.onUseWithItem(stack, state, world, pos, player, hand, hit);
     }
