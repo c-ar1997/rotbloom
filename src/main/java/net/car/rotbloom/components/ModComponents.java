@@ -28,4 +28,10 @@ public class ModComponents {
             Identifier.of(Rotbloom.MOD_ID,"victimname"),
             ComponentType.<String>builder().codec(Codec.STRING).build()
     );
+
+    public static final ComponentType<Boolean> IS_READING = Registry.register(
+            Registries.DATA_COMPONENT_TYPE,
+            Identifier.of(Rotbloom.MOD_ID, "is_reading"),
+            ComponentType.<Boolean>builder().codec(Codec.BOOL).build()
+    );
 }

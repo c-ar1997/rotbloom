@@ -9,7 +9,11 @@
 
   "item.rotbloom.contract": "§6Contract",
 
+  "sound.rotbloom.translator_read": "Translator tool decrypting",
+  "sound.rotbloom.translator_scroll": "Translator Tool scrolling",
+
   "block.rotbloom.small_husk": "Small Husk",
+  "block.rotbloom.rune.untranslated": "<pulse base=0.6 a=0.4 f=1.5>|| §k⚍リℸ ̣ ∷ᔑリᓭꖎᔑℸ ̣ ᒷ↸ ℸ ̣ ᒷ ̇/ℸ§r ||̣",
 
   "tooltip.rotblossom.lesser_harvest.tooltip": "§8Allows harvesting souls of passive,",
   "tooltip.rotblossom.lesser_harvest.tooltip2": "§8hostile, and powerful creatures.",

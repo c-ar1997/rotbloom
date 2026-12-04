@@ -1,5 +1,7 @@
 package net.car.rotbloom;
 
+import net.car.rotbloom.block.custom.entity.RuneBlockEntity;
+import net.car.rotbloom.components.ModComponents;
 import net.car.rotbloom.entity.ModEntities;
 import net.car.rotbloom.entity.client.ModModelLayers;
 import net.car.rotbloom.entity.client.chain.ChainsModel;
@@ -7,6 +9,7 @@ import net.car.rotbloom.entity.client.chain.ChainsRenderer;
 import net.car.rotbloom.entity.client.rotling.RotlingModel;
 import net.car.rotbloom.entity.client.rotling.RotlingRenderer;
 import net.car.rotbloom.entity.custom.ChainsEntity;
+import net.car.rotbloom.item.ModItems;
 import net.car.rotbloom.networking.IAmReallyNotExcitedToGetBackIntoThisS2CPacket;
 import net.car.rotbloom.networking.PwettyPweaseMakeMeALilGhostC2SPacket;
 import net.fabricmc.api.ClientModInitializer;
@@ -15,17 +18,65 @@ import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.font.TextRenderer;
+import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.option.KeyBinding;
+import net.minecraft.client.render.RenderTickCounter;
 import net.minecraft.client.util.InputUtil;
+import net.minecraft.text.Text;
+import net.minecraft.util.hit.BlockHitResult;
+import net.minecraft.util.hit.HitResult;
+import nishio.lazuli_lib.core.miscellaneous.LazuliClock;
 import org.lwjgl.glfw.GLFW;
 
 import javax.swing.text.JTextComponent;
+import java.util.Random;
+import java.util.stream.IntStream;
 
 public class RotbloomClient implements ClientModInitializer {
     public static boolean isghost = true;
+    public static boolean isTranslated = false;
+    public static int i = 0;
+    public static int[] charPosArray;
+    public static int currentStringLength;
+    public static String currentTranslated;
+    public static String currentUntranslatedString;
+    public static StringBuilder currentUntranslated;
+    public static LazuliClock.Cronometer cronometer = LazuliClock.newCronometer();
+    public static long lastCharEdit = cronometer.readTicks();
+
+    public static KeyBinding scrollLeft = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.rotbloom.scroll_left", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_LEFT, "key.category.rotbloom"));
+    public static KeyBinding scrollRight = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.rotbloom.scroll_right", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT, "key.category.rotbloom"));
+    public static String untranslated = "ꖎ∷ᒷᒲ╎!¡ᓭ⚍ᒲ↸ꖎ∷ᓭ╎ℸ ̣ᔑᒲᒷℸ ̣ᓵリᓭᒷᓵℸ ̣ᒷℸ ̣⚍∷ᔑ↸╎!¡╎ᓭᓵ╎リ⊣ᒷꖎ╎ℸ ̣ᓭᒷ↸↸ᒷ╎⚍ᓭᒲ↸ℸ ̣ᒷᒲ!¡∷╎リᓵ╎↸╎↸⚍リℸ ̣⚍ℸ ̣ꖎᔑʖ∷ᒷᒷℸꖎ∷ᒷᒲ╎!¡ᓭ⚍ᒲ↸ꖎ∷ᓭ╎ℸ ̣ᔑᒲᒷℸ ̣ᓵリᓭᒷᓵℸ ̣ᒷℸ ̣⚍∷ᔑ↸╎!¡╎ᓭᓵ╎リ⊣ᒷꖎ╎ℸ ̣ᓭᒷ↸↸ᒷ╎⚍ᓭᒲ↸ℸ ̣ᒷᒲ!¡∷╎リᓵ╎↸╎↸⚍リℸ ̣⚍ℸ ̣ꖎᔑʖ∷ᒷᒷℸ";
+
+    public void translateSign(DrawContext drawContext, TextRenderer textRenderer, MinecraftClient client){
+        if (currentUntranslatedString != null && currentTranslated != null && currentUntranslated != null && charPosArray != null){
+
+            if (i > currentStringLength){
+                isTranslated = true;
+                return;
+            }
+
+
+            if (!isTranslated && (cronometer.readTicks() - lastCharEdit) >= 2L){
+                lastCharEdit = cronometer.readTicks();
+                for (int j = 0; j < i; j++) {
+                    currentUntranslated.setCharAt(charPosArray[j], currentTranslated.charAt(charPosArray[j]));
+                }
+                i++;
+            }
+
+            drawContext.drawTooltip(textRenderer, Text.of(currentUntranslated.toString()),
+                    client.getWindow().getScaledWidth() / 2,
+                    client.getWindow().getScaledHeight() / 2);
+        }
+    }
 
     @Override
     public void onInitializeClient() {
+        cronometer.start();
         EntityModelLayerRegistry.registerModelLayer(ModModelLayers.ROTLING, RotlingModel::getTexturedModelData);
         EntityRendererRegistry.register(ModEntities.ROTLING, RotlingRenderer::new);
 
@@ -44,5 +95,40 @@ public class RotbloomClient implements ClientModInitializer {
             }
         });
 
+        HudRenderCallback.EVENT.register((drawContext, tickCounter) -> {
+            MinecraftClient client = MinecraftClient.getInstance();
+            TextRenderer textRenderer = client.textRenderer;
+
+            HitResult ray = client.crosshairTarget;
+            if (client.player.getMainHandStack().isOf(ModItems.RUNE_TRANSLATOR)){
+                if (ray != null && ray.getType() == HitResult.Type.BLOCK
+                        && client.world.getBlockEntity(((BlockHitResult)ray).getBlockPos())
+                        instanceof RuneBlockEntity runeBlockEntity){
+                    if (Boolean.TRUE.equals(client.player.getMainHandStack().get(ModComponents.IS_READING))) {
+                        if (isTranslated){
+                            drawContext.drawTooltip(textRenderer, runeBlockEntity.getFrontText()
+                                            .getMessage(runeBlockEntity.getLine(), false),
+                                    client.getWindow().getScaledWidth() / 2,
+                                    client.getWindow().getScaledHeight() / 2);
+                            currentTranslated = null;
+                            currentUntranslated = null;
+                            currentUntranslatedString = null;
+                            currentStringLength = 0;
+                        } else {
+                            translateSign(drawContext,textRenderer,client);
+                        }
+                    } else {
+                        if (currentUntranslated == null){
+                            drawContext.drawTooltip(textRenderer, Text.of(untranslated.substring(0,runeBlockEntity.getFrontText().getMessage(runeBlockEntity.getLine(),false).getString().length())),
+                                    client.getWindow().getScaledWidth() / 2,
+                                    client.getWindow().getScaledHeight() / 2);
+                        }
+                        isTranslated = false;
+                        i = 0;
+                        cronometer.reset();
+                    }
+                }
+            }
+        });
     }
 }

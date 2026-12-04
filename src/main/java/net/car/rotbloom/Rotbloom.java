@@ -1,6 +1,7 @@
 package net.car.rotbloom;
 
 import net.car.rotbloom.block.ModBlocks;
+import net.car.rotbloom.block.custom.entity.ModBlockEntities;
 import net.car.rotbloom.command.GhostToggle;
 import net.car.rotbloom.components.ModComponents;
 import net.car.rotbloom.entity.ModEntities;
@@ -10,6 +11,7 @@ import net.car.rotbloom.item.ModItemGroups;
 import net.car.rotbloom.item.ModItems;
 import net.car.rotbloom.networking.IAmReallyNotExcitedToGetBackIntoThisS2CPacket;
 import net.car.rotbloom.networking.PwettyPweaseMakeMeALilGhostC2SPacket;
+import net.car.rotbloom.sound.ModSounds;
 import net.fabricmc.api.ModInitializer;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -45,8 +47,10 @@ public class Rotbloom implements ModInitializer {
 		ModItems.registerModItems();
 		ModItemGroups.registerItemGroups();
 		ModBlocks.registerModBlocks();
+		ModBlockEntities.registerBlockEntities();
 		ModEntities.registerModEntities();
 		ModComponents.initialize();
+		ModSounds.registerSounds();
 		GhostToggle.GhostToggle();
 		FabricDefaultAttributeRegistry.register(ModEntities.ROTLING, RotlingEntity.createRotlingAttributes());
 		FabricDefaultAttributeRegistry.register(ModEntities.CHAINS, ChainsEntity.createChainsAttributes());

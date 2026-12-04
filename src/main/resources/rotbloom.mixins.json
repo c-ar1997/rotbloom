@@ -12,6 +12,7 @@
     "CapeFeatureRendererMixin",
     "ClientCommandSourceMixin",
     "EntityRendererDispatcherMixin",
+    "HeldItemRendererMixin",
     "ImmediateAvatarRendererMixin",
     "InGameHudMixin",
     "ItemRendererAccessor",

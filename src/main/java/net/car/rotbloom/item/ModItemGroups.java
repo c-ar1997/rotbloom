@@ -24,6 +24,7 @@ public class ModItemGroups {
                         entries.add(ModItems.WITHER_BONE);
 
                         entries.add(ModItems.LESSER_HARVEST);
+                        entries.add(ModItems.RUNE_TRANSLATOR);
                         entries.add(ModItems.CONTRACT);
 
                         entries.add(ModBlocks.SMALL_HUSK);

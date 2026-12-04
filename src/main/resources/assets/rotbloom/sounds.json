@@ -1,0 +1,14 @@
+{
+  "translator_read": {
+    "subtitle": "sounds.rotbloom.translator_read",
+    "sounds":[
+      "rotbloom:translator_read"
+    ]
+  },
+  "translator_scroll": {
+    "subtitle": "sounds.rotbloom.translator_scroll",
+    "sounds":[
+      "rotbloom:translator_scroll"
+    ]
+  }
+}
