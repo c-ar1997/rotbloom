@@ -18,7 +18,7 @@ public class RuneBlockEntity extends SignBlockEntity {
 
     @Override
     public int getMaxTextWidth() {
-        return 255;
+        return 512;
     }
 
     public void setLine(int x){

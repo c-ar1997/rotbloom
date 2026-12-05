@@ -12,6 +12,8 @@ import net.car.rotbloom.entity.custom.ChainsEntity;
 import net.car.rotbloom.item.ModItems;
 import net.car.rotbloom.networking.IAmReallyNotExcitedToGetBackIntoThisS2CPacket;
 import net.car.rotbloom.networking.PwettyPweaseMakeMeALilGhostC2SPacket;
+import net.car.rotbloom.sound.ModSounds;
+import net.car.rotbloom.sound.instances.TranslatorSoundInstance;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
@@ -25,14 +27,15 @@ import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.render.RenderTickCounter;
 import net.minecraft.client.util.InputUtil;
+import net.minecraft.sound.SoundCategory;
 import net.minecraft.text.Text;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.hit.HitResult;
+import net.minecraft.util.math.random.Random;
 import nishio.lazuli_lib.core.miscellaneous.LazuliClock;
 import org.lwjgl.glfw.GLFW;
 
 import javax.swing.text.JTextComponent;
-import java.util.Random;
 import java.util.stream.IntStream;
 
 public class RotbloomClient implements ClientModInitializer {
@@ -45,27 +48,23 @@ public class RotbloomClient implements ClientModInitializer {
     public static String currentUntranslatedString;
     public static StringBuilder currentUntranslated;
     public static LazuliClock.Cronometer cronometer = LazuliClock.newCronometer();
-    public static long lastCharEdit = cronometer.readTicks();
+    public static long lastCharEdit = 0L;
 
     public static KeyBinding scrollLeft = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.rotbloom.scroll_left", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_LEFT, "key.category.rotbloom"));
     public static KeyBinding scrollRight = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.rotbloom.scroll_right", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT, "key.category.rotbloom"));
-    public static String untranslated = "ꖎ∷ᒷᒲ╎!¡ᓭ⚍ᒲ↸ꖎ∷ᓭ╎ℸ ̣ᔑᒲᒷℸ ̣ᓵリᓭᒷᓵℸ ̣ᒷℸ ̣⚍∷ᔑ↸╎!¡╎ᓭᓵ╎リ⊣ᒷꖎ╎ℸ ̣ᓭᒷ↸↸ᒷ╎⚍ᓭᒲ↸ℸ ̣ᒷᒲ!¡∷╎リᓵ╎↸╎↸⚍リℸ ̣⚍ℸ ̣ꖎᔑʖ∷ᒷᒷℸꖎ∷ᒷᒲ╎!¡ᓭ⚍ᒲ↸ꖎ∷ᓭ╎ℸ ̣ᔑᒲᒷℸ ̣ᓵリᓭᒷᓵℸ ̣ᒷℸ ̣⚍∷ᔑ↸╎!¡╎ᓭᓵ╎リ⊣ᒷꖎ╎ℸ ̣ᓭᒷ↸↸ᒷ╎⚍ᓭᒲ↸ℸ ̣ᒷᒲ!¡∷╎リᓵ╎↸╎↸⚍リℸ ̣⚍ℸ ̣ꖎᔑʖ∷ᒷᒷℸ";
+    public static String untranslated = "ꖎ∷ᒷᒲ╎!¡ᓭ⚍ᒲ↸ꖎ∷ᓭ╎ℸᔑᒲᒷℸ ̣ᓵリᓭᒷᓵℸ ̣ᒷℸ⚍∷ᔑ↸╎!¡╎ᓭᓵ╎リ⊣ᒷꖎ╎ℸ̣ᓭᒷ↸↸ᒷ╎⚍ᓭᒲ↸ℸ̣ᒷᒲ!¡∷╎リᓵ╎↸╎↸⚍リℸ̣⚍ℸ̣ꖎᔑʖ∷ᒷᒷℸꖎ∷ᒷᒲ╎!¡ᓭ⚍ᒲ↸ꖎ∷ᓭ╎ℸ ̣ᔑᒲᒷℸ̣ᓵリᓭᒷᓵℸ ̣ᒷℸ ̣⚍∷ᔑ↸╎!¡╎ᓭᓵ╎リ⊣ᒷꖎ╎ℸ ̣ᓭᒷ↸↸ᒷ╎⚍ᓭᒲ↸ℸ ̣ᒷᒲ!¡∷╎リᓵ╎↸╎↸⚍リℸ ̣⚍ℸ ̣ꖎᔑʖ∷ᒷᒷℸ";
 
     public void translateSign(DrawContext drawContext, TextRenderer textRenderer, MinecraftClient client){
         if (currentUntranslatedString != null && currentTranslated != null && currentUntranslated != null && charPosArray != null){
 
-            if (i > currentStringLength){
-                isTranslated = true;
-                return;
-            }
-
-
-            if (!isTranslated && (cronometer.readTicks() - lastCharEdit) >= 5L){
+            if (!isTranslated && (cronometer.readTicks() - lastCharEdit) >= 1L){
                 lastCharEdit = cronometer.readTicks();
-                for (int j = 0; j < i; j++) {
-                    currentUntranslated.setCharAt(charPosArray[j], currentTranslated.charAt(charPosArray[j]));
+                if (i < currentStringLength - 1){
+                    currentUntranslated.setCharAt(charPosArray[i], currentTranslated.charAt(charPosArray[i]));
+                    i++;
+                } else {
+                    isTranslated = true;
                 }
-                i++;
             }
 
             drawContext.drawTooltip(textRenderer, Text.of(currentUntranslated.toString()),
@@ -91,7 +90,6 @@ public class RotbloomClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(minecraftClient -> {
             if (ghostKeybind.wasPressed()){
                 ClientPlayNetworking.send(new PwettyPweaseMakeMeALilGhostC2SPacket(!Rotbloom.isGhost));
-                System.out.println("touches you viciously");
             }
         });
 
@@ -127,6 +125,11 @@ public class RotbloomClient implements ClientModInitializer {
                         i = 0;
                         cronometer.reset();
                     }
+                } else {
+                    currentTranslated = null;
+                    currentUntranslated = null;
+                    currentUntranslatedString = null;
+                    currentStringLength = 0;
                 }
             }
         });

@@ -6,8 +6,10 @@ import net.car.rotbloom.block.custom.entity.RuneBlockEntity;
 import net.car.rotbloom.components.ModComponents;
 import net.car.rotbloom.item.ModItems;
 import net.car.rotbloom.sound.ModSounds;
+import net.car.rotbloom.sound.instances.TranslatorSoundInstance;
 import net.minecraft.block.*;
 import net.minecraft.block.entity.BlockEntity;
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.sound.SoundCategory;
@@ -49,20 +51,24 @@ public class RuneBlock extends WallSignBlock {
             if (!Boolean.TRUE.equals(stack.get(ModComponents.IS_READING))){
                 stack.set(ModComponents.IS_READING, true);
                 if (world.isClient()){
-                    world.playSound(player,player.getBlockPos(), ModSounds.TRANSLATOR_READ, SoundCategory.PLAYERS,1f, 1f);
+                    TranslatorSoundInstance instance = new TranslatorSoundInstance(ModSounds.TRANSLATOR_READ, SoundCategory.PLAYERS, net.minecraft.util.math.random.Random.create());
                     RuneBlockEntity rune = (RuneBlockEntity)world.getBlockEntity(pos);
                     int[] charAr = IntStream.range(0,(rune.getFrontText().getMessage(rune.getLine(),false).getString().length())).toArray();
                     shuffleArray(charAr);
                     RotbloomClient.charPosArray = charAr;
-                    int currentStringLength = rune.getFrontText().getMessage(rune.getLine(),false).getString().length();
+                    int currentStringLength = charAr.length;
                     String currentTranslated = rune.getFrontText().getMessage(rune.getLine(),false).getString();
                     String currentUntranslatedString = untranslated.substring(0,currentStringLength);
                     StringBuilder currentUntranslated = new StringBuilder(currentUntranslatedString);
+                    RotbloomClient.currentStringLength = currentStringLength;
                     RotbloomClient.currentTranslated = currentTranslated;
                     RotbloomClient.currentUntranslatedString = currentUntranslatedString;
                     RotbloomClient.currentUntranslated = currentUntranslated;
                     RotbloomClient.isTranslated = false;
                     RotbloomClient.i = 0;
+                    RotbloomClient.lastCharEdit = 0;
+                    RotbloomClient.cronometer.reset();
+                    MinecraftClient.getInstance().getSoundManager().play(instance);
                 }
                 return ItemActionResult.SUCCESS;
             }
