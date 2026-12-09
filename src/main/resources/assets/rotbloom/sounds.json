@@ -10,5 +10,17 @@
     "sounds":[
       "rotbloom:translator_scroll"
     ]
+  },
+  "ancient_spyglass_use": {
+    "subtitle": "sounds.rotbloom.ancient_spyglass_use",
+    "sounds":[
+      "rotbloom:ancient_spyglass_use"
+    ]
+  },
+  "ancient_spyglass_stop": {
+    "subtitle": "sounds.rotbloom.ancient_spyglass_stop",
+    "sounds":[
+      "rotbloom:ancient_spyglass_stop"
+    ]
   }
 }

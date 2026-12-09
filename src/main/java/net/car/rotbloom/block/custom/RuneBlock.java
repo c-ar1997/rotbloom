@@ -5,13 +5,17 @@ import net.car.rotbloom.RotbloomClient;
 import net.car.rotbloom.block.custom.entity.RuneBlockEntity;
 import net.car.rotbloom.components.ModComponents;
 import net.car.rotbloom.item.ModItems;
+import net.car.rotbloom.networking.EeeUuuAaaUmmmErmmEhhUhhhYeahS2CPacket;
 import net.car.rotbloom.sound.ModSounds;
 import net.car.rotbloom.sound.instances.TranslatorSoundInstance;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.block.*;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
+import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.util.Hand;
 import net.minecraft.util.ItemActionResult;
@@ -32,7 +36,7 @@ public class RuneBlock extends WallSignBlock {
 
     @Override
     public String getTranslationKey() {
-        return "poopoo penis";
+        return "block.rotbloom.rune";
     }
 
     public void shuffleArray(int[] ar){
@@ -51,13 +55,12 @@ public class RuneBlock extends WallSignBlock {
             if (!Boolean.TRUE.equals(stack.get(ModComponents.IS_READING))){
                 stack.set(ModComponents.IS_READING, true);
                 if (world.isClient()){
-                    TranslatorSoundInstance instance = new TranslatorSoundInstance(ModSounds.TRANSLATOR_READ, SoundCategory.PLAYERS, net.minecraft.util.math.random.Random.create());
                     RuneBlockEntity rune = (RuneBlockEntity)world.getBlockEntity(pos);
-                    int[] charAr = IntStream.range(0,(rune.getFrontText().getMessage(rune.getLine(),false).getString().length())).toArray();
+                    int[] charAr = IntStream.range(0,(rune.getLine(RotbloomClient.currentLine).getString().length())).toArray();
                     shuffleArray(charAr);
                     RotbloomClient.charPosArray = charAr;
                     int currentStringLength = charAr.length;
-                    String currentTranslated = rune.getFrontText().getMessage(rune.getLine(),false).getString();
+                    String currentTranslated = rune.getLine(RotbloomClient.currentLine).getString();
                     String currentUntranslatedString = untranslated.substring(0,currentStringLength);
                     StringBuilder currentUntranslated = new StringBuilder(currentUntranslatedString);
                     RotbloomClient.currentStringLength = currentStringLength;
@@ -68,9 +71,10 @@ public class RuneBlock extends WallSignBlock {
                     RotbloomClient.i = 0;
                     RotbloomClient.lastCharEdit = 0;
                     RotbloomClient.cronometer.reset();
-                    MinecraftClient.getInstance().getSoundManager().play(instance);
+                } else if (player instanceof ServerPlayerEntity srvPlr) {
+                    ServerPlayNetworking.send(srvPlr,new EeeUuuAaaUmmmErmmEhhUhhhYeahS2CPacket(true));
                 }
-                return ItemActionResult.SUCCESS;
+                return ItemActionResult.FAIL;
             }
         }
         return super.onUseWithItem(stack, state, world, pos, player, hand, hit);

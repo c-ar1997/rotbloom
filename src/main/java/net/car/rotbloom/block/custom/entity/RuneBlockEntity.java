@@ -14,32 +14,22 @@ public class RuneBlockEntity extends SignBlockEntity {
         super(ModBlockEntities.RUNE_BLOCK_ENTITY, pos, state);
     }
 
-    public int line = 1;
-
     @Override
     public int getMaxTextWidth() {
         return 512;
     }
 
-    public void setLine(int x){
-        if (x > 3){
-            this.line = 3;
-        } else this.line = Math.max(x, 0);
-    }
-
-    public int getLine(){
-        return this.line;
+    public Text getLine(int line){
+        return this.getFrontText().getMessage(line, false);
     }
 
     @Override
     protected void writeNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registryLookup) {
         super.writeNbt(nbt, registryLookup);
-        nbt.putInt("line",this.line);
     }
 
     @Override
     protected void readNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registryLookup) {
         super.readNbt(nbt, registryLookup);
-        this.line = nbt.getInt("line");
     }
 }

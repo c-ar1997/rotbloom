@@ -25,9 +25,11 @@ public class ModItemGroups {
 
                         entries.add(ModItems.LESSER_HARVEST);
                         entries.add(ModItems.RUNE_TRANSLATOR);
+                        entries.add(ModItems.ANCIENT_SPYGLASS);
                         entries.add(ModItems.CONTRACT);
 
                         entries.add(ModBlocks.SMALL_HUSK);
+                        entries.add(ModBlocks.RITUAL);
 
 
                     })).build());

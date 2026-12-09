@@ -10,8 +10,11 @@ import net.car.rotbloom.entity.client.rotling.RotlingModel;
 import net.car.rotbloom.entity.client.rotling.RotlingRenderer;
 import net.car.rotbloom.entity.custom.ChainsEntity;
 import net.car.rotbloom.item.ModItems;
+import net.car.rotbloom.networking.EeeUuuAaaUmmmErmmEhhUhhhYeahS2CPacket;
 import net.car.rotbloom.networking.IAmReallyNotExcitedToGetBackIntoThisS2CPacket;
 import net.car.rotbloom.networking.PwettyPweaseMakeMeALilGhostC2SPacket;
+import net.car.rotbloom.shaders.RotbloomShaderRegistry;
+import net.car.rotbloom.shaders.RotbloomShaderRenderer;
 import net.car.rotbloom.sound.ModSounds;
 import net.car.rotbloom.sound.instances.TranslatorSoundInstance;
 import net.fabricmc.api.ClientModInitializer;
@@ -36,6 +39,7 @@ import nishio.lazuli_lib.core.miscellaneous.LazuliClock;
 import org.lwjgl.glfw.GLFW;
 
 import javax.swing.text.JTextComponent;
+import java.time.chrono.MinguoEra;
 import java.util.stream.IntStream;
 
 public class RotbloomClient implements ClientModInitializer {
@@ -44,21 +48,20 @@ public class RotbloomClient implements ClientModInitializer {
     public static int i = 0;
     public static int[] charPosArray;
     public static int currentStringLength;
+    public static int currentLine = 0;
     public static String currentTranslated;
     public static String currentUntranslatedString;
     public static StringBuilder currentUntranslated;
     public static LazuliClock.Cronometer cronometer = LazuliClock.newCronometer();
     public static long lastCharEdit = 0L;
 
-    public static KeyBinding scrollLeft = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.rotbloom.scroll_left", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_LEFT, "key.category.rotbloom"));
-    public static KeyBinding scrollRight = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.rotbloom.scroll_right", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT, "key.category.rotbloom"));
     public static String untranslated = "ꖎ∷ᒷᒲ╎!¡ᓭ⚍ᒲ↸ꖎ∷ᓭ╎ℸᔑᒲᒷℸ ̣ᓵリᓭᒷᓵℸ ̣ᒷℸ⚍∷ᔑ↸╎!¡╎ᓭᓵ╎リ⊣ᒷꖎ╎ℸ̣ᓭᒷ↸↸ᒷ╎⚍ᓭᒲ↸ℸ̣ᒷᒲ!¡∷╎リᓵ╎↸╎↸⚍リℸ̣⚍ℸ̣ꖎᔑʖ∷ᒷᒷℸꖎ∷ᒷᒲ╎!¡ᓭ⚍ᒲ↸ꖎ∷ᓭ╎ℸ ̣ᔑᒲᒷℸ̣ᓵリᓭᒷᓵℸ ̣ᒷℸ ̣⚍∷ᔑ↸╎!¡╎ᓭᓵ╎リ⊣ᒷꖎ╎ℸ ̣ᓭᒷ↸↸ᒷ╎⚍ᓭᒲ↸ℸ ̣ᒷᒲ!¡∷╎リᓵ╎↸╎↸⚍リℸ ̣⚍ℸ ̣ꖎᔑʖ∷ᒷᒷℸ";
 
     public void translateSign(DrawContext drawContext, TextRenderer textRenderer, MinecraftClient client){
         if (currentUntranslatedString != null && currentTranslated != null && currentUntranslated != null && charPosArray != null){
-
-            if (!isTranslated && (cronometer.readTicks() - lastCharEdit) >= 1L){
-                lastCharEdit = cronometer.readTicks();
+            long time = System.currentTimeMillis();
+            if (!isTranslated && (time - lastCharEdit) >= 50L){
+                lastCharEdit = time;
                 if (i < currentStringLength - 1){
                     currentUntranslated.setCharAt(charPosArray[i], currentTranslated.charAt(charPosArray[i]));
                     i++;
@@ -67,31 +70,43 @@ public class RotbloomClient implements ClientModInitializer {
                 }
             }
 
-            drawContext.drawTooltip(textRenderer, Text.of(currentUntranslated.toString()),
-                    client.getWindow().getScaledWidth() / 2,
-                    client.getWindow().getScaledHeight() / 2);
+            drawContext.drawTooltip(textRenderer, Text.of("("+(currentLine + 1)+"/4) " + currentUntranslated.toString()),
+                    client.getWindow().getScaledWidth() / 2 - (textRenderer.getWidth(Text.of("("+(currentLine + 1)+"/4) " + currentUntranslated.toString())) / 2) - (client.getWindow().getScaledWidth() / 90),
+                    client.getWindow().getScaledHeight() / 2 + (client.getWindow().getScaledWidth() / 190));
         }
     }
 
     @Override
     public void onInitializeClient() {
         cronometer.start();
+        KeyBinding scrollLeft = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.rotbloom.scroll_left", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_LEFT, "key.category.rotbloom"));
+        KeyBinding scrollRight = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.rotbloom.scroll_right", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT, "key.category.rotbloom"));
         EntityModelLayerRegistry.registerModelLayer(ModModelLayers.ROTLING, RotlingModel::getTexturedModelData);
         EntityRendererRegistry.register(ModEntities.ROTLING, RotlingRenderer::new);
 
         EntityModelLayerRegistry.registerModelLayer(ModModelLayers.CHAINS, ChainsModel::getTexturedModelData);
         EntityRendererRegistry.register(ModEntities.CHAINS, ChainsRenderer::new);
 
+        RotbloomShaderRegistry.register();
+        RotbloomShaderRenderer.register();
+
         ClientPlayNetworking.registerGlobalReceiver(IAmReallyNotExcitedToGetBackIntoThisS2CPacket.ID,(payload, context) -> {
             isghost = payload.ghost();
+        });
+
+        ClientPlayNetworking.registerGlobalReceiver(EeeUuuAaaUmmmErmmEhhUhhhYeahS2CPacket.ID, (payload, context) -> {
+            TranslatorSoundInstance instance = new TranslatorSoundInstance(ModSounds.TRANSLATOR_READ, SoundCategory.PLAYERS, net.minecraft.util.math.random.Random.create());
+            MinecraftClient.getInstance().getSoundManager().play(instance);
         });
 
         KeyBinding ghostKeybind = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.rotbloom.ghost", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_BACKSLASH, "key.category.rotbloom"));
         ClientTickEvents.END_CLIENT_TICK.register(minecraftClient -> {
             if (ghostKeybind.wasPressed()){
-                ClientPlayNetworking.send(new PwettyPweaseMakeMeALilGhostC2SPacket(!Rotbloom.isGhost));
+                ClientPlayNetworking.send(new PwettyPweaseMakeMeALilGhostC2SPacket(!RotbloomClient.isghost));
             }
         });
+
+
 
         HudRenderCallback.EVENT.register((drawContext, tickCounter) -> {
             MinecraftClient client = MinecraftClient.getInstance();
@@ -104,10 +119,9 @@ public class RotbloomClient implements ClientModInitializer {
                         instanceof RuneBlockEntity runeBlockEntity){
                     if (Boolean.TRUE.equals(client.player.getMainHandStack().get(ModComponents.IS_READING))) {
                         if (isTranslated){
-                            drawContext.drawTooltip(textRenderer, runeBlockEntity.getFrontText()
-                                            .getMessage(runeBlockEntity.getLine(), false),
-                                    client.getWindow().getScaledWidth() / 2,
-                                    client.getWindow().getScaledHeight() / 2);
+                            drawContext.drawTooltip(textRenderer, Text.of("("+(currentLine + 1)+"/4) " + runeBlockEntity.getLine(currentLine).getString()),
+                                    client.getWindow().getScaledWidth() / 2 - (textRenderer.getWidth(Text.of("("+(currentLine + 1)+"/4) " + runeBlockEntity.getLine(currentLine).getString())) / 2) - (client.getWindow().getScaledWidth() / 90),
+                                    client.getWindow().getScaledHeight() / 2 + (client.getWindow().getScaledWidth() / 190));
                             currentTranslated = null;
                             currentUntranslated = null;
                             currentUntranslatedString = null;
@@ -117,18 +131,31 @@ public class RotbloomClient implements ClientModInitializer {
                         }
                     } else {
                         if (currentUntranslated == null){
-                            drawContext.drawTooltip(textRenderer, Text.of(untranslated.substring(0,runeBlockEntity.getFrontText().getMessage(runeBlockEntity.getLine(),false).getString().length())),
-                                    client.getWindow().getScaledWidth() / 2,
-                                    client.getWindow().getScaledHeight() / 2);
+                            drawContext.drawTooltip(textRenderer, Text.of("("+(currentLine + 1)+"/4) " + untranslated.substring(0,runeBlockEntity.getLine(currentLine).getString().length())),
+                                    client.getWindow().getScaledWidth() / 2 - (textRenderer.getWidth(Text.of("("+(currentLine + 1)+"/4) " + untranslated.substring(0,runeBlockEntity.getLine(currentLine).getString().length()))) / 2) - (client.getWindow().getScaledWidth() / 90),
+                                    client.getWindow().getScaledHeight() / 2 + (client.getWindow().getScaledWidth() / 190));
                         }
                         isTranslated = false;
                         i = 0;
                         cronometer.reset();
                     }
+                    if(scrollLeft.wasPressed()){
+                        if (currentLine != 0){
+                            currentLine--;
+                            client.player.playSound(ModSounds.TRANSLATOR_SCROLL,1f,1f);
+                        }
+                    }
+                    if (scrollRight.wasPressed()){
+                        if (currentLine != 3){
+                            currentLine++;
+                            client.player.playSound(ModSounds.TRANSLATOR_SCROLL,1f,1f);
+                        }
+                    }
                 } else {
                     currentTranslated = null;
                     currentUntranslated = null;
                     currentUntranslatedString = null;
+                    currentLine = 0;
                     currentStringLength = 0;
                 }
             }

@@ -10,6 +10,8 @@ public class ModSounds {
 
     public static final SoundEvent TRANSLATOR_READ = registerSoundEvent("translator_read");
     public static final SoundEvent TRANSLATOR_SCROLL = registerSoundEvent("translator_scroll");
+    public static final SoundEvent ANCIENT_SPYGLASS_USE = registerSoundEvent("ancient_spyglass_use");
+    public static final SoundEvent ANCIENT_SPYGLASS_STOP = registerSoundEvent("ancient_spyglass_stop");
 
     private static SoundEvent registerSoundEvent(String name) {
         Identifier id =  Identifier.of(Rotbloom.MOD_ID, name);

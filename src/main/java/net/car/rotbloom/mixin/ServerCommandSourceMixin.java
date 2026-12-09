@@ -25,9 +25,8 @@ public class ServerCommandSourceMixin {
     private Collection<String> rotbloom$dontGetAllPlayersArgType(Collection<String> original) {
         List<String> list = Lists.newArrayList();
         for(ServerPlayerEntity playerListEntry : this.server.getPlayerManager().getPlayerList()) {
-            if (GhostToggle.isGhost) {
-                if(Rotbloom.bannedUuids.contains(playerListEntry.getUuid()))
-                    list.add(String.valueOf(playerListEntry.getName()));
+            if (Rotbloom.isGhost && Rotbloom.bannedUuids.contains(playerListEntry.getUuid())) {
+                list.add(String.valueOf(playerListEntry.getName()));
             }
         }
         original.removeAll(list);

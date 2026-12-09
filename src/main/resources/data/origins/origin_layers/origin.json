@@ -1,0 +1,7 @@
+{
+  "replace": true,
+  "origins":[
+    "rotbloom:blessed_by_the_tree"
+  ],
+  "loading_priority": 1
+}

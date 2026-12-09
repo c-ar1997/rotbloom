@@ -32,10 +32,8 @@ public abstract class ServerPlayerEntityMixin extends PlayerEntity {
 
     @ModifyVariable(method = "onDeath", at = @At(value = "INVOKE_ASSIGN", target = "Lnet/minecraft/entity/damage/DamageTracker;getDeathMessage()Lnet/minecraft/text/Text;"), index = 3)
     private Text rotbloom$modifyDeathMessage(Text value) {
-        if (GhostToggle.isGhost) {
-            if (Rotbloom.bannedUuids.contains(this.getUuid())) {
-                return (Text) Text.EMPTY;
-            }
+        if (Rotbloom.isGhost && Rotbloom.bannedUuids.contains(this.getUuid())) {
+            return (Text) Text.EMPTY;
         }
         return value;
     }

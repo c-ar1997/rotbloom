@@ -9,9 +9,11 @@ import net.car.rotbloom.entity.custom.ChainsEntity;
 import net.car.rotbloom.entity.custom.RotlingEntity;
 import net.car.rotbloom.item.ModItemGroups;
 import net.car.rotbloom.item.ModItems;
+import net.car.rotbloom.networking.EeeUuuAaaUmmmErmmEhhUhhhYeahS2CPacket;
 import net.car.rotbloom.networking.IAmReallyNotExcitedToGetBackIntoThisS2CPacket;
 import net.car.rotbloom.networking.PwettyPweaseMakeMeALilGhostC2SPacket;
 import net.car.rotbloom.sound.ModSounds;
+import net.car.rotbloom.traits.ModPowerTypes;
 import net.fabricmc.api.ModInitializer;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -19,7 +21,11 @@ import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.fabricmc.fabric.impl.networking.server.ServerPlayNetworkAddon;
+import net.minecraft.registry.RegistryKey;
+import net.minecraft.registry.RegistryKeys;
 import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.util.Identifier;
+import net.minecraft.world.World;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -34,6 +40,7 @@ public class Rotbloom implements ModInitializer {
 	// That way, it's clear which mod wrote info, warnings, and errors.
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 	public static final ArrayList<UUID> bannedUuids = new ArrayList<>();
+	public static final RegistryKey<World> ROTTING_WOODLAND = RegistryKey.of(RegistryKeys.WORLD, Identifier.of(Rotbloom.MOD_ID, "rotting_woodland"));
 	public static Boolean isGhost = true;
 
 
@@ -51,6 +58,7 @@ public class Rotbloom implements ModInitializer {
 		ModEntities.registerModEntities();
 		ModComponents.initialize();
 		ModSounds.registerSounds();
+		ModPowerTypes.register();
 		GhostToggle.GhostToggle();
 		FabricDefaultAttributeRegistry.register(ModEntities.ROTLING, RotlingEntity.createRotlingAttributes());
 		FabricDefaultAttributeRegistry.register(ModEntities.CHAINS, ChainsEntity.createChainsAttributes());
@@ -59,6 +67,7 @@ public class Rotbloom implements ModInitializer {
 
 		PayloadTypeRegistry.playC2S().register(PwettyPweaseMakeMeALilGhostC2SPacket.ID, PwettyPweaseMakeMeALilGhostC2SPacket.CODEC);
 		PayloadTypeRegistry.playS2C().register(IAmReallyNotExcitedToGetBackIntoThisS2CPacket.ID, IAmReallyNotExcitedToGetBackIntoThisS2CPacket.CODEC);
+		PayloadTypeRegistry.playS2C().register(EeeUuuAaaUmmmErmmEhhUhhhYeahS2CPacket.ID, EeeUuuAaaUmmmErmmEhhUhhhYeahS2CPacket.CODEC);
 
 		ServerPlayNetworking.registerGlobalReceiver(PwettyPweaseMakeMeALilGhostC2SPacket.ID,
 				(payload, context) -> {

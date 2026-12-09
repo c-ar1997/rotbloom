@@ -25,8 +25,8 @@ public abstract class PlayerListHudMixin {
     //   }
     // tbh idk why i even bothered to try this thing up here im just keeping it to remind me of my failures
     @ModifyReturnValue(method = "collectPlayerEntries", at = @At("RETURN"))
-    private List<PlayerListEntry> innominepatrisetfiliietspiritussancti (List<PlayerListEntry> original) {
-        if (GhostToggle.isGhost) return original.stream()
+    private List<PlayerListEntry> rotbloom$innominepatrisetfiliietspiritussanctiArathainWtfDoesThisMeanBro (List<PlayerListEntry> original) {
+        if (Rotbloom.isGhost) return original.stream()
                 .filter(entry -> !Rotbloom.bannedUuids.contains(entry.getProfile().getId()))
                 .collect(Collectors.toList());
         return new ArrayList<>(original);

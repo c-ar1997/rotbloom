@@ -5,18 +5,22 @@
   "item.rotbloom.rotten_bone": "Rotten Bone",
   "item.rotbloom.wither_bone": "Wither Bone",
 
-  "item.rotbloom.lesser_harvest": "§6The Lesser Harvest",
+  "item.rotbloom.lesser_harvest": "<grad from=#FCDD62 to=#FBD12D hue f=0.1>The Lesser Harvest",
 
   "item.rotbloom.contract": "§6Contract",
+  "item.rotbloom.rune_translator": "Translator",
+  "item.rotbloom.ancient_spyglass": "<grad from=#41BF5A to=#6141BF hue f=0.1>Ancient Spyglass",
 
   "sound.rotbloom.translator_read": "Translator tool decrypting",
   "sound.rotbloom.translator_scroll": "Translator Tool scrolling",
 
   "block.rotbloom.small_husk": "Small Husk",
   "block.rotbloom.rune.untranslated": "<pulse base=0.6 a=0.4 f=1.5>|| §k⚍リℸ ̣ ∷ᔑリᓭꖎᔑℸ ̣ ᒷ↸ ℸ ̣ ᒷ ̇/ℸ§r ||̣",
+  "block.rotbloom.rune": "Rune",
 
-  "tooltip.rotblossom.lesser_harvest.tooltip": "§8Allows harvesting souls of passive,",
-  "tooltip.rotblossom.lesser_harvest.tooltip2": "§8hostile, and powerful creatures.",
+  "tooltip.rotbloom.lesser_harvest.tooltip": "§8Allows harvesting souls of passive,",
+  "tooltip.rotbloom.lesser_harvest.tooltip2": "§8hostile, and powerful creatures.",
+  "tooltip.rotbloom.foodbonus": "§8Bonus: ",
   "item.contract.tooltip": "§8Binds a person to the contract.",
   "item.contract.bindedTooltip": "§8Binded to: ",
 

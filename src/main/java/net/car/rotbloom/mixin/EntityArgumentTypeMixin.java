@@ -14,7 +14,7 @@ import java.util.Collection;
 public class EntityArgumentTypeMixin {
     @ModifyReturnValue(method = "getPlayers", at = @At("RETURN"))
     private static Collection<ServerPlayerEntity> rotbloom$nuhUhUhYouAintGonnaKnowIfImOnlineBitch(Collection<ServerPlayerEntity> original) {
-        if (GhostToggle.isGhost) { original.removeIf((serverPlayerEntity -> Rotbloom.bannedUuids.contains(serverPlayerEntity.getUuid()))); }
+        if (Rotbloom.isGhost) { original.removeIf((serverPlayerEntity -> Rotbloom.bannedUuids.contains(serverPlayerEntity.getUuid()))); }
         return original;
     }
 }

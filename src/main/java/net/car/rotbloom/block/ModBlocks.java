@@ -2,6 +2,7 @@ package net.car.rotbloom.block;
 
 import com.ibm.icu.util.CodePointTrie;
 import net.car.rotbloom.Rotbloom;
+import net.car.rotbloom.block.custom.RitualBlock;
 import net.car.rotbloom.block.custom.RuneBlock;
 import net.car.rotbloom.block.custom.SmallHusk;
 import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
@@ -21,6 +22,8 @@ public class ModBlocks {
             new SmallHusk(FabricBlockSettings.copyOf(Blocks.BONE_BLOCK)));
     public static final Block RUNE = registerBlock("rune",
             new RuneBlock(WoodType.CRIMSON,AbstractBlock.Settings.copy(Blocks.IRON_BLOCK)));
+    public static final Block RITUAL = registerBlock("ritual",
+            new RitualBlock(AbstractBlock.Settings.copy(Blocks.IRON_BLOCK)));
 
     private static Block registerBlock(String name, Block block) {
         registerBlockItem(name, block);

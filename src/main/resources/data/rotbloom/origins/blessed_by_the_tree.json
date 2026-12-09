@@ -1,0 +1,10 @@
+{
+  "powers": [
+    "rotbloom:farmer"
+  ],
+  "icon": {
+    "id": "minecraft:wheat"
+  },
+  "order": 1,
+  "impact": 0
+}

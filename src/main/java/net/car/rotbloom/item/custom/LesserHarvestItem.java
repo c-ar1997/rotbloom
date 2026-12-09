@@ -73,8 +73,8 @@ public class LesserHarvestItem extends SwordItem {
 
     @Override
     public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, TooltipType type) {
-        tooltip.add(Text.translatable("tooltip.rotblossom.lesser_harvest.tooltip"));
-        tooltip.add(Text.translatable("tooltip.rotblossom.lesser_harvest.tooltip2"));
+        tooltip.add(Text.translatable("tooltip.rotbloom.lesser_harvest.tooltip"));
+        tooltip.add(Text.translatable("tooltip.rotbloom.lesser_harvest.tooltip2"));
         super.appendTooltip(stack, context, tooltip, type);
     }
 

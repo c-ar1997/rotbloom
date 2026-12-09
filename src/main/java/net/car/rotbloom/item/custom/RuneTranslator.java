@@ -54,20 +54,7 @@ public class RuneTranslator extends Item {
                 BlockPos blockPos = ((BlockHitResult) ray).getBlockPos();
                 BlockState blockState = world.getBlockState(blockPos);
 
-                if (blockState.isOf(ModBlocks.RUNE) && world.getBlockEntity(blockPos) instanceof RuneBlockEntity runeBlockEntity){
-                    if (world.isClient()){
-                        if (RotbloomClient.scrollLeft.wasPressed()){
-                            runeBlockEntity.setLine(runeBlockEntity.getLine() - 1);
-                            runeBlockEntity.markDirty();
-                            world.playSound(plr,plr.getBlockPos(), ModSounds.TRANSLATOR_SCROLL, SoundCategory.PLAYERS,1f, 1f);
-                        }
-                        if (RotbloomClient.scrollRight.wasPressed()){
-                            runeBlockEntity.setLine(runeBlockEntity.getLine() + 1);
-                            runeBlockEntity.markDirty();
-                            world.playSound(plr,plr.getBlockPos(), ModSounds.TRANSLATOR_SCROLL, SoundCategory.PLAYERS,1f, 1f);
-                        }
-                    }
-                } else {
+                if (!blockState.isOf(ModBlocks.RUNE)){
                     stack.set(ModComponents.IS_READING,false);
                 }
             }

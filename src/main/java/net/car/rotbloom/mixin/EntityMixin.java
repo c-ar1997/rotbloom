@@ -2,7 +2,9 @@ package net.car.rotbloom.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import net.car.rotbloom.Rotbloom;
+import net.car.rotbloom.RotbloomClient;
 import net.minecraft.block.BlockState;
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.math.BlockPos;
@@ -21,9 +23,9 @@ public abstract class EntityMixin {
 
     @ModifyReturnValue(method = "shouldSpawnSprintingParticles", at =@At("RETURN"))
     public boolean rotbloom$imSoBigAndRoundAndYouWontKnow(boolean original) {
-        if((Entity) (Object) this instanceof PlayerEntity player) {
-            if ((Rotbloom.bannedUuids.contains(uuid) && Rotbloom.isGhost == true)) {
-                return false;
+        if((Entity) (Object) this instanceof PlayerEntity plr) {
+            if (Rotbloom.bannedUuids.contains(uuid) && Rotbloom.isGhost) {
+                return !Rotbloom.isGhost;
             }
         }
         return original;
@@ -31,7 +33,7 @@ public abstract class EntityMixin {
 
     @Inject(method = "playStepSound", at = @At("HEAD"), cancellable = true)
     protected void rotbloom$hushLittleBabyDontYouCryEverythingIsGonnaBeAlright(BlockPos pos, BlockState state, CallbackInfo ci){
-        if ((Entity) (Object) this instanceof PlayerEntity player && Rotbloom.bannedUuids.contains(uuid) && Rotbloom.isGhost == true) {
+        if ((Entity) (Object) this instanceof PlayerEntity plr && Rotbloom.isGhost && Rotbloom.bannedUuids.contains(uuid)) {
             ci.cancel();
         }
     }

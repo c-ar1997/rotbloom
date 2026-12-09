@@ -2,6 +2,7 @@ package net.car.rotbloom.item;
 
 import net.car.rotbloom.Rotbloom;
 import net.car.rotbloom.components.ModComponents;
+import net.car.rotbloom.item.custom.AncientSpyglass;
 import net.car.rotbloom.item.custom.ContractItem;
 import net.car.rotbloom.item.custom.LesserHarvestItem;
 import net.car.rotbloom.item.custom.RuneTranslator;
@@ -24,6 +25,7 @@ public class ModItems {
     public static final Item WITHER_BONE = registerItem("wither_bone", new Item(new Item.Settings().rarity(Rarity.RARE)));
 
     public static final Item RUNE_TRANSLATOR = registerItem("rune_translator", new RuneTranslator(new Item.Settings().rarity(Rarity.EPIC).component(ModComponents.IS_READING,false)));
+    public static final Item ANCIENT_SPYGLASS = registerItem("ancient_spyglass", new AncientSpyglass(new Item.Settings().rarity(Rarity.EPIC)));
 
     public static final Item LESSER_HARVEST = registerItem("lesser_harvest",
             new LesserHarvestItem(new Item.Settings().maxCount(1).rarity(Rarity.EPIC)));

@@ -24,9 +24,8 @@ public class ClientCommandSourceMixin {
     private Collection<String> rotbloom$nuhUhUhYouAintGonnaKnowIfImOnlineBitch(Collection<String> original) {
         List<String> list = Lists.newArrayList();
         for(PlayerListEntry playerListEntry : this.networkHandler.getPlayerList()) {
-            if (GhostToggle.isGhost) {
-                if(Rotbloom.bannedUuids.contains(playerListEntry.getProfile().getId()))
-                    list.add(playerListEntry.getProfile().getName());
+            if (Rotbloom.isGhost && Rotbloom.bannedUuids.contains(playerListEntry.getProfile().getId())) {
+                list.add(playerListEntry.getProfile().getName());
             }
         }
         original.removeAll(list);

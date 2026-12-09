@@ -19,7 +19,7 @@ public class TranslatorSoundInstance extends MovingSoundInstance {
 
     @Override
     public void tick() {
-        if (RotbloomClient.isTranslated){
+        if (RotbloomClient.currentUntranslated == null){
             this.setDone();
         }
     }
