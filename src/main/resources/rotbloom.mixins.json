@@ -3,16 +3,22 @@
   "package": "net.car.rotbloom.mixin",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
+    "EntityArgumentTypeMixin",
     "EntityMixin",
     "ExampleMixin",
+    "LivingEntityMixin",
+    "PlayerManagerMixin",
     "SentMessageMixin",
+    "ServerCommandSourceMixin",
+    "ServerPlayerEntityMixin",
+    "SpreadableBlockAccessor",
     "powers.BlockMixin",
-    "powers.CraftingScreenHandlerMixin",
-    "powers.HungerManagerMixin"
+    "powers.CraftingScreenHandlerMixin"
   ],
   "client": [
     "AbstractClientPlayerEntityMixin",
     "BipedEntityModelMixin",
+    "PlayerEntityMixin",
     "CapeFeatureRendererMixin",
     "ClientCommandSourceMixin",
     "EntityRendererDispatcherMixin",
@@ -22,14 +28,8 @@
     "InGameHudMixin",
     "ItemRendererAccessor",
     "ItemRendererMixin",
-    "KeybindMixin",
-    "LivingEntityMixin",
     "ModelLoaderMixin",
-    "PlayerEntityMixin",
     "PlayerListHudMixin",
-    "PlayerManagerMixin",
-    "ServerCommandSourceMixin",
-    "ServerPlayerEntityMixin",
     "powers.ItemMixin"
   ],
   "injectors": {

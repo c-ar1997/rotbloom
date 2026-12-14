@@ -11,7 +11,18 @@
     "grass_color": 3228979
   },
   "carvers": {},
-  "features": [],
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    ["rotbloom:rotten_grass_placed","rotbloom:tall_rotten_grass_placed"]
+  ],
   "spawners": {},
   "spawn_costs": {}
 }

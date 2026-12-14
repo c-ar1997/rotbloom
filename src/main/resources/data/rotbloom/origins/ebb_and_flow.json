@@ -1,0 +1,13 @@
+{
+  "powers": [
+    "rotbloom:oceans_grace",
+    "rotbloom:lung_capacity"
+  ],
+  "icon": {
+    "id": "minecraft:water_bucket"
+  },
+  "order": 7,
+  "impact": 0,
+  "name": "Ebb and Flow",
+  "description": "Your soul moves like the ocean waves, your gentle touch feels soothing. You've formed a deep bond with the heart of the sea."
+}

@@ -1,0 +1,27 @@
+{
+  "values": [
+    "rotbloom:blightwood",
+    "rotbloom:blightwood_planks",
+    "rotbloom:blightwood_log",
+    "rotbloom:stripped_blightwood",
+    "rotbloom:stripped_blightwood_log",
+    "rotbloom:blightwood_planks",
+    "rotbloom:blightwood_stairs",
+    "rotbloom:blightwood_slab",
+    "rotbloom:blightwood_button",
+    "rotbloom:blightwood_fence",
+    "rotbloom:blightwood_fence_gate",
+    "rotbloom:blightwood_door",
+    "rotbloom:blightwood_trapdoor",
+    "rotbloom:blightbark_pressure_plate",
+    "rotbloom:blightbark_planks",
+    "rotbloom:blightbark_stairs",
+    "rotbloom:blightbark_slab",
+    "rotbloom:blightbark_button",
+    "rotbloom:blightbark_fence",
+    "rotbloom:blightbark_fence_gate",
+    "rotbloom:blightbark_door",
+    "rotbloom:blightbark_trapdoor",
+    "rotbloom:blightbark_pressure_plate"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "variants": {
+    "snowy=false": [
+      {
+        "model": "rotbloom:block/rotten_grass_block"
+      },
+      {
+        "model": "rotbloom:block/rotten_grass_block",
+        "y": 90
+      },
+      {
+        "model": "rotbloom:block/rotten_grass_block",
+        "y": 180
+      },
+      {
+        "model": "rotbloom:block/rotten_grass_block",
+        "y": 270
+      }
+    ],
+    "snowy=true": {
+      "model": "rotbloom:block/rotten_grass_block_snow"
+    }
+  }
+}

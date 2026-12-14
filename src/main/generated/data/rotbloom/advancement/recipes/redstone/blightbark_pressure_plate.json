@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_blightbark_planks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rotbloom:blightbark_planks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "rotbloom:blightbark_pressure_plate"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_blightbark_planks"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "rotbloom:blightbark_pressure_plate"
+    ]
+  }
+}

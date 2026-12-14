@@ -97,7 +97,7 @@ public class LesserHarvestItem extends SwordItem {
 
         @Override
         public int getEnchantability() {
-            return 0;
+            return 15;
         }
 
         @Override

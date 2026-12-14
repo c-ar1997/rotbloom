@@ -1,0 +1,11 @@
+{
+  "type": "apoli:attribute",
+  "name": "Grateful",
+  "description": "You are grateful for everything. Despite the world, you are content with yourself. Higher max HP.",
+  "modifier": {
+    "id": "rotbloom:fragile_ego",
+    "attribute": "minecraft:generic.max_health",
+    "amount": 4,
+    "operation": "add_value"
+  }
+}

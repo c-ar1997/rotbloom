@@ -1,0 +1,11 @@
+{
+  "type": "apoli:attribute",
+  "name": "Fragile Ego",
+  "description": "You are easily angered, and that caused your soul to influence your body. Your max HP is 2 hearts less.",
+  "modifier": {
+    "id": "rotbloom:fragile_ego",
+    "attribute": "minecraft:generic.max_health",
+    "amount": -4,
+    "operation": "add_value"
+  }
+}

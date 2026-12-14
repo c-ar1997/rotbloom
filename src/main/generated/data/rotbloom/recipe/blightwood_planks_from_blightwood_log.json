@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "rotbloom:blightwood_log"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "rotbloom:blightwood_planks"
+  }
+}

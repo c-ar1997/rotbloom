@@ -6,5 +6,7 @@
     "id": "minecraft:wheat"
   },
   "order": 1,
-  "impact": 0
+  "impact": 0,
+  "name": "Blessed by The Tree",
+  "description": "A gentle soul. You have an intense drive to protect others, even at the cost of yourself."
 }

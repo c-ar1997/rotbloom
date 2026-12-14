@@ -1,1 +1,9 @@
-// 1.20.1	2026-01-13T18:55:10.7236454	rotbloom/Tags for minecraft:block
+// 1.21.1	2026-12-15T00:14:08.9523082	rotbloom/Tags for minecraft:block
+1c21bb0055ed281f8e50c93f02e479c04e87f226 data\minecraft\tags\block\logs_that_burn.json
+0892f03068d19ede5fd7744509b7cd105332d52d data\minecraft\tags\block\mineable\shovel.json
+3562338f6471ccbdbb7b534188c3b1a2c687025a data\minecraft\tags\block\wooden_fences.json
+0892f03068d19ede5fd7744509b7cd105332d52d data\minecraft\tags\block\dirt.json
+1e7096156b86d139b582cef2a45ed7984f47a0d4 data\minecraft\tags\block\mineable\pickaxe.json
+2add965ae81daedb3123a03631ab30eaa1d40365 data\minecraft\tags\block\fence_gates.json
+8e4317eeeb64910d330fc8864ab9afa6c50d1e1b data\minecraft\tags\block\fences.json
+f683de591c461c8929325d649f1c6882d91bfba1 data\minecraft\tags\block\mineable\axe.json

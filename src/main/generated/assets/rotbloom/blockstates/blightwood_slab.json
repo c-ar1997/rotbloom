@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "rotbloom:block/blightwood_slab"
+    },
+    "type=double": {
+      "model": "rotbloom:block/blightwood_planks"
+    },
+    "type=top": {
+      "model": "rotbloom:block/blightwood_slab_top"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "powers": [
+    "rotbloom:adrenaline",
+    "rotbloom:pent_up_rage"
+  ],
+  "icon": {
+    "id": "minecraft:iron_sword"
+  },
+  "order": 6,
+  "impact": 0,
+  "name": "Enraged",
+  "description": "Short-tempered, hotheaded, you are always ready to snap at someone. People are careful to not piss you off."
+}

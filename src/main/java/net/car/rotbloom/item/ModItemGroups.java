@@ -30,6 +30,37 @@ public class ModItemGroups {
 
                         entries.add(ModBlocks.SMALL_HUSK);
                         entries.add(ModBlocks.RITUAL);
+                        entries.add(ModBlocks.RUNE);
+
+                        entries.add(ModBlocks.SHADER_TEST);
+
+                        entries.add(ModBlocks.BLIGHTWOOD_LOG);
+                        entries.add(ModBlocks.STRIPPED_BLIGHTWOOD_LOG);
+                        entries.add(ModBlocks.BLIGHTWOOD);
+                        entries.add(ModBlocks.STRIPPED_BLIGHTWOOD);
+                        entries.add(ModBlocks.BLIGHTWOOD_PLANKS);
+                        entries.add(ModBlocks.BLIGHTWOOD_STAIRS);
+                        entries.add(ModBlocks.BLIGHTWOOD_SLAB);
+                        entries.add(ModBlocks.BLIGHTWOOD_BUTTON);
+                        entries.add(ModBlocks.BLIGHTWOOD_FENCE);
+                        entries.add(ModBlocks.BLIGHTWOOD_FENCE_GATE);
+                        entries.add(ModBlocks.BLIGHTWOOD_PRESSURE_PLATE);
+                        entries.add(ModBlocks.BLIGHTWOOD_TRAPDOOR);
+                        entries.add(ModBlocks.BLIGHTWOOD_DOOR);
+                        entries.add(ModBlocks.BLIGHTBARK_PLANKS);
+                        entries.add(ModBlocks.BLIGHTBARK_STAIRS);
+                        entries.add(ModBlocks.BLIGHTBARK_SLAB);
+                        entries.add(ModBlocks.BLIGHTBARK_BUTTON);
+                        entries.add(ModBlocks.BLIGHTBARK_FENCE);
+                        entries.add(ModBlocks.BLIGHTBARK_FENCE_GATE);
+                        entries.add(ModBlocks.BLIGHTBARK_PRESSURE_PLATE);
+                        entries.add(ModBlocks.BLIGHTBARK_TRAPDOOR);
+                        entries.add(ModBlocks.BLIGHTBARK_DOOR);
+                        entries.add(ModBlocks.ROTTED_DIRT);
+                        entries.add(ModBlocks.ROTTED_GRASS);
+                        entries.add(ModBlocks.ROTTED_GRASS_BLOCK);
+                        entries.add(ModBlocks.ROTSTONE);
+                        entries.add(ModBlocks.COBBLED_ROTSTONE);
 
 
                     })).build());

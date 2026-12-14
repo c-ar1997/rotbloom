@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "rotbloom:block/blightbark_slab"
+    },
+    "type=double": {
+      "model": "rotbloom:block/blightbark_planks"
+    },
+    "type=top": {
+      "model": "rotbloom:block/blightbark_slab_top"
+    }
+  }
+}

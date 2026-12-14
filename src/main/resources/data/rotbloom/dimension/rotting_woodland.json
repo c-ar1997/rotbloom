@@ -1,5 +1,5 @@
 {
-  "type": "minecraft:overworld",
+  "type": "rotbloom:rotting_woodland",
   "generator": {
     "type": "noise",
     "biome_source": {

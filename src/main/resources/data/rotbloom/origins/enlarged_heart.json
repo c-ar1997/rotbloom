@@ -1,0 +1,13 @@
+{
+  "powers": [
+    "rotbloom:soft",
+    "rotbloom:grateful"
+  ],
+  "icon": {
+    "id": "minecraft:glistering_melon_slice"
+  },
+  "order": 5,
+  "impact": 0,
+  "name": "Enlarged Heart",
+  "description": "You naturally have a bigger soft spot with people. Other's describe you as a pleasant person."
+}

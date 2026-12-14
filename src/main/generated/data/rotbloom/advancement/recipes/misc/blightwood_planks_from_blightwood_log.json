@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_blightwood_log": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rotbloom:blightwood_log"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "rotbloom:blightwood_planks_from_blightwood_log"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_blightwood_log"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "rotbloom:blightwood_planks_from_blightwood_log"
+    ]
+  }
+}

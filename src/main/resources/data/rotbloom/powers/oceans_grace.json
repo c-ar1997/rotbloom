@@ -1,0 +1,10 @@
+{
+  "type": "origins:modify_swim_speed",
+  "name": "Ocean's Grace",
+  "description": "The sea flows gently, and you flow alongside it. Increased swim speed.",
+  "modifier": {
+    "id": "rotbloom:oceans_grace",
+    "operation": "add_value",
+    "amount": 0.025
+  }
+}

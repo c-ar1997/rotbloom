@@ -1,0 +1,11 @@
+{
+  "type": "apoli:attribute",
+  "name": "Lung Capacity",
+  "description": "The ocean makes sure you can stay a little longer; you can breathe for longer underwater.",
+  "modifier": {
+    "id": "rotbloom:lung_capacity",
+    "attribute": "minecraft:generic.oxygen_bonus",
+    "amount": 3,
+    "operation": "add_value"
+  }
+}

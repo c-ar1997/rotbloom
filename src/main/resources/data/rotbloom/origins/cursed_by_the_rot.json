@@ -1,0 +1,12 @@
+{
+  "powers": [
+    "rotbloom:cursed_by_rot"
+  ],
+  "icon": {
+    "id": "rotbloom:rotten_bone"
+  },
+  "order": 2,
+  "impact": 0,
+  "name": "Cursed by The Rot",
+  "description": "The Rot consumes your soul, making you naturally colder and more unforgiving. A disdain for nature is almost instinctual."
+}

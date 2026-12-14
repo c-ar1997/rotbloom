@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "rotbloom:block/blightbark_planks",
+    "side": "rotbloom:block/blightbark_planks",
+    "top": "rotbloom:block/blightbark_planks"
+  }
+}

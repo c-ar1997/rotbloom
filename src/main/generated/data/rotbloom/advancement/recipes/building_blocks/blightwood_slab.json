@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_blightwood_planks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rotbloom:blightwood_planks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "rotbloom:blightwood_slab"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_blightwood_planks"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "rotbloom:blightwood_slab"
+    ]
+  }
+}

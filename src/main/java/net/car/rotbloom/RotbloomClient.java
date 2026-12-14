@@ -1,6 +1,9 @@
 package net.car.rotbloom;
 
+import net.car.rotbloom.block.ModBlocks;
+import net.car.rotbloom.block.custom.entity.ModBlockEntities;
 import net.car.rotbloom.block.custom.entity.RuneBlockEntity;
+import net.car.rotbloom.block.custom.entity.renderer.ShaderTestRenderer;
 import net.car.rotbloom.components.ModComponents;
 import net.car.rotbloom.entity.ModEntities;
 import net.car.rotbloom.entity.client.ModModelLayers;
@@ -17,7 +20,9 @@ import net.car.rotbloom.shaders.RotbloomShaderRegistry;
 import net.car.rotbloom.shaders.RotbloomShaderRenderer;
 import net.car.rotbloom.sound.ModSounds;
 import net.car.rotbloom.sound.instances.TranslatorSoundInstance;
+import net.car.rotbloom.util.ContextGetter;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
@@ -28,12 +33,15 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.option.KeyBinding;
+import net.minecraft.client.render.RenderLayer;
 import net.minecraft.client.render.RenderTickCounter;
+import net.minecraft.client.render.block.entity.BlockEntityRendererFactories;
 import net.minecraft.client.util.InputUtil;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.text.Text;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.hit.HitResult;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.random.Random;
 import nishio.lazuli_lib.core.miscellaneous.LazuliClock;
 import org.lwjgl.glfw.GLFW;
@@ -43,7 +51,7 @@ import java.time.chrono.MinguoEra;
 import java.util.stream.IntStream;
 
 public class RotbloomClient implements ClientModInitializer {
-    public static boolean isghost = true;
+    public static boolean isghost = false;
     public static boolean isTranslated = false;
     public static int i = 0;
     public static int[] charPosArray;
@@ -83,12 +91,20 @@ public class RotbloomClient implements ClientModInitializer {
         KeyBinding scrollRight = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.rotbloom.scroll_right", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT, "key.category.rotbloom"));
         EntityModelLayerRegistry.registerModelLayer(ModModelLayers.ROTLING, RotlingModel::getTexturedModelData);
         EntityRendererRegistry.register(ModEntities.ROTLING, RotlingRenderer::new);
+        BlockEntityRendererFactories.register(ModBlockEntities.SHADER_TEST_ENTITY, ShaderTestRenderer::new);
 
         EntityModelLayerRegistry.registerModelLayer(ModModelLayers.CHAINS, ChainsModel::getTexturedModelData);
         EntityRendererRegistry.register(ModEntities.CHAINS, ChainsRenderer::new);
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.ROTTED_GRASS, RenderLayer.getCutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.TALL_ROTTED_GRASS, RenderLayer.getCutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.BLIGHTWOOD_DOOR, RenderLayer.getCutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.BLIGHTWOOD_TRAPDOOR, RenderLayer.getCutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.BLIGHTBARK_DOOR, RenderLayer.getCutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.BLIGHTBARK_TRAPDOOR, RenderLayer.getCutout());
 
         RotbloomShaderRegistry.register();
         RotbloomShaderRenderer.register();
+        ContextGetter.register();
 
         ClientPlayNetworking.registerGlobalReceiver(IAmReallyNotExcitedToGetBackIntoThisS2CPacket.ID,(payload, context) -> {
             isghost = payload.ghost();

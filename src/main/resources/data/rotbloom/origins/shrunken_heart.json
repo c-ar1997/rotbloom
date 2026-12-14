@@ -1,0 +1,13 @@
+{
+  "powers": [
+    "rotbloom:fragile_ego",
+    "rotbloom:hardened_soul"
+  ],
+  "icon": {
+    "id": "minecraft:iron_sword"
+  },
+  "order": 4,
+  "impact": 0,
+  "name": "Shrunken Heart",
+  "description": "A killer at heart; your patience runs thin day by day, cold in nature."
+}

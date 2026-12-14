@@ -71,11 +71,8 @@ repositories {
 }
 
 fabricApi {
-	configureDataGeneration {
-		client = true
-	}
+	configureDataGeneration()
 }
-
 dependencies {
 	// To change the versions see the gradle.properties file
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
@@ -86,6 +83,7 @@ dependencies {
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 	// figura. Fuck you FIGURAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 	modImplementation("org.figuramc:figura-fabric:$figura_version+$minecraft_version")
+	implementation("org.luaj:luaj-jse:3.0.1")
 	modImplementation "maven.modrinth:sodium:mc1.21.1-0.6.13-fabric"
 	modImplementation ('com.github.AzuraNishio:Lazuli_lib:main-1.4.1')
 
@@ -128,6 +126,7 @@ jar {
 		rename { "${it}_${inputs.properties.archivesName}"}
 	}
 }
+
 
 // configure the maven publication
 publishing {

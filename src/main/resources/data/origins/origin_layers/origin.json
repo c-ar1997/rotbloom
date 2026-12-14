@@ -1,7 +1,21 @@
 {
   "replace": true,
-  "origins":[
-    "rotbloom:blessed_by_the_tree"
+  "name": "Traits",
+  "gui_title": {
+    "choose_origin": "Alter your soul with a Trait.",
+    "view_origin": "Your soul is forever tainted with this trait."
+  },
+  "missing_name": "None",
+  "missing_description": "You currently don't have a trait selected.",
+  "origins": [
+    "rotbloom:blessed_by_the_tree",
+    "rotbloom:pure_at_heart",
+    "rotbloom:cursed_by_the_rot",
+    "rotbloom:shrunken_heart",
+    "rotbloom:enlarged_heart",
+    "rotbloom:enraged",
+    "rotbloom:traitless",
+    "rotbloom:ebb_and_flow"
   ],
   "loading_priority": 1
 }

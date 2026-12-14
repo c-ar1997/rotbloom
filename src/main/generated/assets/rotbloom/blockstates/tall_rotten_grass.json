@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "rotbloom:block/tall_rotten_grass_bottom"
+    },
+    "half=upper": {
+      "model": "rotbloom:block/tall_rotten_grass_top"
+    }
+  }
+}

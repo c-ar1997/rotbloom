@@ -1,1 +1,8 @@
-// 1.20.1	2026-01-13T18:55:10.7226456	rotbloom/Tags for minecraft:item
+// 1.21.1	2026-12-15T00:14:08.9518087	rotbloom/Tags for minecraft:item
+dc9cebeb5513dea829cae156d484319e29a97649 data\minecraft\tags\item\enchantable\durability.json
+dc9cebeb5513dea829cae156d484319e29a97649 data\minecraft\tags\item\swords.json
+1846b4f25cd69ef78ff719bc8c76af45548821e0 data\rotbloom\tags\item\rot_consumable.json
+dc9cebeb5513dea829cae156d484319e29a97649 data\minecraft\tags\item\enchantable\sword.json
+1c21bb0055ed281f8e50c93f02e479c04e87f226 data\minecraft\tags\item\logs_that_burn.json
+0f3f5d9aad34d62b53ef1535ac00f26455143b27 data\minecraft\tags\item\planks.json
+dc9cebeb5513dea829cae156d484319e29a97649 data\minecraft\tags\item\enchantable\weapon.json

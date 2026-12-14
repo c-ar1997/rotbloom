@@ -1,3 +1,5 @@
 {
-  "type": "rotbloom:farmer"
+  "type": "rotbloom:farmer",
+  "name": "The Tree's Gift",
+  "description": "Your gentle nature extends to the plants you take care of; higher crop drop rates."
 }

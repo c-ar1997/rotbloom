@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_bottom_right",
+  "textures": {
+    "bottom": "rotbloom:block/blightbark_door_bottom",
+    "top": "rotbloom:block/blightbark_door_top"
+  }
+}

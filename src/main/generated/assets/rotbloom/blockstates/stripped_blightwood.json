@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "rotbloom:block/stripped_blightwood",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "rotbloom:block/stripped_blightwood"
+    },
+    "axis=z": {
+      "model": "rotbloom:block/stripped_blightwood",
+      "x": 90
+    }
+  }
+}

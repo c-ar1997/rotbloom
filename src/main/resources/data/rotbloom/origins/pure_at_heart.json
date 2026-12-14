@@ -1,0 +1,12 @@
+{
+  "powers": [
+    "rotbloom:pure_heart"
+  ],
+  "icon": {
+      "id": "minecraft:beacon"
+  },
+  "order": 3,
+  "impact": 0,
+  "name": "Pure at Heart",
+  "description": "Kind, generous; despite the world around you, your soul remains pure."
+}

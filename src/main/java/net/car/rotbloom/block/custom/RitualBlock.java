@@ -38,15 +38,6 @@ public class RitualBlock extends BlockWithEntity implements BlockEntityProvider,
     }
 
     @Override
-    protected ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, BlockHitResult hit) {
-        if (world.getBlockEntity(pos) instanceof RitualBlockEntity ritual){
-            world.playSound(player,pos, SoundEvents.BLOCK_RESPAWN_ANCHOR_SET_SPAWN, SoundCategory.BLOCKS);
-            ritual.isActive = true;
-        }
-        return super.onUse(state, world, pos, player, hit);
-    }
-
-    @Override
     public void tick(World world, BlockPos pos, BlockState state, BlockEntity blockEntity) {
         if(world.getTime() % 80L == 0L){
             if (world.getBlockEntity(pos) instanceof RitualBlockEntity ritualBlock){

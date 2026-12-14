@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "rotbloom:block/stripped_blightwood_log_top",
+    "side": "rotbloom:block/stripped_blightwood_log"
+  }
+}

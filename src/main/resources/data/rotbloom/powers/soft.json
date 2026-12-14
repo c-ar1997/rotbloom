@@ -1,0 +1,20 @@
+{
+  "type": "origins:conditioned_attribute",
+  "name": "Soft",
+  "description": "You don't have it in you to deal grievous damage; less damage dealt.",
+  "modifier": {
+    "id": "rotbloom:hardened_soul",
+    "attribute": "minecraft:generic.attack_damage",
+    "amount": -1.5,
+    "operation": "add_value"
+  },
+  "tick_rate": 20,
+  "condition": {
+    "type": "origins:equipped_item",
+    "equipment_slot": "mainhand",
+    "item_condition": {
+      "type": "origins:empty",
+      "inverted": true
+    }
+  }
+}

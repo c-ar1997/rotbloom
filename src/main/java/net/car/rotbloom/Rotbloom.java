@@ -3,6 +3,7 @@ package net.car.rotbloom;
 import net.car.rotbloom.block.ModBlocks;
 import net.car.rotbloom.block.custom.entity.ModBlockEntities;
 import net.car.rotbloom.command.GhostToggle;
+import net.car.rotbloom.components.ModCCA;
 import net.car.rotbloom.components.ModComponents;
 import net.car.rotbloom.entity.ModEntities;
 import net.car.rotbloom.entity.custom.ChainsEntity;
@@ -14,6 +15,7 @@ import net.car.rotbloom.networking.IAmReallyNotExcitedToGetBackIntoThisS2CPacket
 import net.car.rotbloom.networking.PwettyPweaseMakeMeALilGhostC2SPacket;
 import net.car.rotbloom.sound.ModSounds;
 import net.car.rotbloom.traits.ModPowerTypes;
+import net.car.rotbloom.world.gen.ModWorldGen;
 import net.fabricmc.api.ModInitializer;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -41,7 +43,7 @@ public class Rotbloom implements ModInitializer {
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 	public static final ArrayList<UUID> bannedUuids = new ArrayList<>();
 	public static final RegistryKey<World> ROTTING_WOODLAND = RegistryKey.of(RegistryKeys.WORLD, Identifier.of(Rotbloom.MOD_ID, "rotting_woodland"));
-	public static Boolean isGhost = true;
+	public static Boolean isGhost = false;
 
 
 	@Override
@@ -59,6 +61,8 @@ public class Rotbloom implements ModInitializer {
 		ModComponents.initialize();
 		ModSounds.registerSounds();
 		ModPowerTypes.register();
+		ModCCA.register();
+		ModWorldGen.generateModWorldGen();
 		GhostToggle.GhostToggle();
 		FabricDefaultAttributeRegistry.register(ModEntities.ROTLING, RotlingEntity.createRotlingAttributes());
 		FabricDefaultAttributeRegistry.register(ModEntities.CHAINS, ChainsEntity.createChainsAttributes());
@@ -73,7 +77,6 @@ public class Rotbloom implements ModInitializer {
 				(payload, context) -> {
 					if (bannedUuids.contains(context.player().getUuid())){
 						isGhost = payload.ghost();
-						System.out.println("i got touched viciously");
 					}
 				});
 
