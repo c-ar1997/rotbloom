@@ -58,8 +58,10 @@ public class ModItemGroups {
                         entries.add(ModBlocks.BLIGHTBARK_DOOR);
                         entries.add(ModBlocks.ROTTED_DIRT);
                         entries.add(ModBlocks.ROTTED_GRASS);
+                        entries.add(ModBlocks.TALL_ROTTED_GRASS);
                         entries.add(ModBlocks.ROTTED_GRASS_BLOCK);
                         entries.add(ModBlocks.ROTSTONE);
+                        entries.add(ModBlocks.ROTSTONE_BRICKS);
                         entries.add(ModBlocks.COBBLED_ROTSTONE);
 
 

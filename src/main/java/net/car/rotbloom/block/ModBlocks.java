@@ -34,6 +34,8 @@ public class ModBlocks {
 
     public static final Block ROTSTONE = registerBlock("rotstone",
             new Block(AbstractBlock.Settings.copy(Blocks.STONE) ));
+    public static final Block ROTSTONE_BRICKS = registerBlock("rotstone_bricks",
+            new Block(AbstractBlock.Settings.copy(Blocks.STONE_BRICKS) ));
     public static final Block COBBLED_ROTSTONE = registerBlock("cobbled_rotstone",
             new Block(AbstractBlock.Settings.copy(Blocks.COBBLESTONE)));
 

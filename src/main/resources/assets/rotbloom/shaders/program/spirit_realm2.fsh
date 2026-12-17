@@ -39,7 +39,7 @@ void main() {
     colP = max(abs(colP - down), abs(colP - left));
 
     float error = up + right - down - left;
-    float darker = 0.15;
+    float darker = 0.1;
 
     fragColor = vec4((error - darker) / 1.8,(-error - darker) * 1.2, (error - darker) / 1.2,1.0) * 1.2;
 

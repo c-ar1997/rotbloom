@@ -1,0 +1,38 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "rotbloom:item/raw_marshmallow"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "rotbloom:cookstate": 0
+      },
+      "model": "rotbloom:item/raw_marshmallow"
+    },
+    {
+      "predicate": {
+        "rotbloom:cookstate": 0.2
+      },
+      "model": "rotbloom:item/toasted_marshmallow"
+    },
+    {
+      "predicate": {
+        "rotbloom:cookstate": 0.4
+      },
+      "model": "rotbloom:item/cooked_marshmallow"
+    },
+    {
+      "predicate": {
+        "rotbloom:cookstate": 0.6
+      },
+      "model": "rotbloom:item/perfect_marshmallow"
+    },
+    {
+      "predicate": {
+        "rotbloom:cookstate": 0.8
+      },
+      "model": "rotbloom:item/burnt_marshmallow"
+    }
+  ]
+}

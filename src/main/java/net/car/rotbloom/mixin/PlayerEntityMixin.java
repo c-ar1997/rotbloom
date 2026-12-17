@@ -2,9 +2,11 @@ package net.car.rotbloom.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import io.github.apace100.apoli.component.PowerHolderComponent;
+import net.car.rotbloom.components.ModCCA;
 import net.car.rotbloom.components.ModComponents;
 import net.car.rotbloom.datagen.ModItemTagProvider;
 import net.car.rotbloom.item.ModItems;
+import net.car.rotbloom.item.custom.MarshmallowStickItem;
 import net.car.rotbloom.traits.types.CursedByRotPowerType;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.component.type.FoodComponent;
@@ -16,14 +18,23 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(value = PlayerEntity.class, priority = 0)
 public abstract class PlayerEntityMixin extends LivingEntity {
     protected PlayerEntityMixin(EntityType<? extends LivingEntity> entityType, World world) {
         super(entityType, world);
+    }
+
+    @Inject(method = "resetLastAttackedTicks", at = @At("HEAD"), cancellable = true)
+    private void rotbloom$noAttackTicksForU(CallbackInfo ci){
+        if (this.getMainHandStack().getItem() instanceof MarshmallowStickItem){
+            ci.cancel();
+        }
     }
 
     @ModifyReturnValue(method = "isUsingSpyglass", at = @At("RETURN"))

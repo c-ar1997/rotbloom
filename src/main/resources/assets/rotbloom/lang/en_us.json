@@ -12,6 +12,19 @@
   "item.rotbloom.rune_translator": "Translator",
   "item.rotbloom.ancient_spyglass": "<grad from=#41BF5A to=#6141BF hue f=0.1>Ancient Spyglass",
 
+
+  "item.rotbloom.marshmallow_stick.raw": "Marshmallow Stick",
+  "item.rotbloom.marshmallow_stick.toasted": "Marshmallow Stick",
+  "item.rotbloom.marshmallow_stick.cooked": "Marshmallow Stick",
+  "item.rotbloom.marshmallow_stick.perfect": "<grad from=#FFDD80 to=#FFC72E f=0.1>Marshmallow Stick",
+  "item.rotbloom.marshmallow_stick.burnt": "Marshmallow Stick",
+
+  "item.rotbloom.marshmallow_stick.tooltip.raw": "<grad from=#FAF6EB to=#FAF6EB f=0.0>Raw",
+  "item.rotbloom.marshmallow_stick.tooltip.toasted": "<grad from=#F2E9D0 to=#F2E9D0 f=0.0>Toasted",
+  "item.rotbloom.marshmallow_stick.tooltip.cooked": "<grad from=#E6D4A3 to=#E6D4A3 f=0.0>Cooked",
+  "item.rotbloom.marshmallow_stick.tooltip.perfect": "<grad from=#FFDD80 to=#FFC72E f=0.1>Perfect",
+  "item.rotbloom.marshmallow_stick.tooltip.burnt": "§8Burnt",
+
   "sound.rotbloom.translator_read": "Translator tool decrypting",
   "sound.rotbloom.translator_scroll": "Translator Tool scrolling",
 
@@ -19,10 +32,12 @@
   "block.rotbloom.rune.untranslated": "<pulse base=0.6 a=0.4 f=1.5>|| §k⚍リℸ ̣ ∷ᔑリᓭꖎᔑℸ ̣ ᒷ↸ ℸ ̣ ᒷ ̇/ℸ§r ||̣",
   "block.rotbloom.rune": "Rune",
   "block.rotbloom.rotten_grass": "Rotten Grass",
+  "block.rotbloom.tall_rotten_grass": "Tall Rotten Grass",
   "block.rotbloom.rotten_grass_block": "Rotten Grass Block",
   "block.rotbloom.rotten_dirt": "Rotten Dirt",
 
   "block.rotbloom.rotstone": "Rotstone",
+  "block.rotbloom.rotstone_bricks": "Rotstone Bricks",
   "block.rotbloom.cobbled_rotstone": "Cobbled Rotstone",
 
   "block.rotbloom.blightwood": "Blightwood",

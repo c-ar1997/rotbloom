@@ -1,7 +1,20 @@
 {
   "variants": {
-    "": {
-      "model": "rotbloom:block/rotstone"
-    }
+    "": [
+      {
+        "model": "rotbloom:block/rotstone"
+      },
+      {
+        "model": "rotbloom:block/rotstone_mirrored"
+      },
+      {
+        "model": "rotbloom:block/rotstone",
+        "y": 180
+      },
+      {
+        "model": "rotbloom:block/rotstone_mirrored",
+        "y": 180
+      }
+    ]
   }
 }

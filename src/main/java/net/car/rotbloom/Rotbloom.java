@@ -12,6 +12,7 @@ import net.car.rotbloom.item.ModItemGroups;
 import net.car.rotbloom.item.ModItems;
 import net.car.rotbloom.networking.EeeUuuAaaUmmmErmmEhhUhhhYeahS2CPacket;
 import net.car.rotbloom.networking.IAmReallyNotExcitedToGetBackIntoThisS2CPacket;
+import net.car.rotbloom.networking.Jerk4KirkC2SPacket;
 import net.car.rotbloom.networking.PwettyPweaseMakeMeALilGhostC2SPacket;
 import net.car.rotbloom.sound.ModSounds;
 import net.car.rotbloom.traits.ModPowerTypes;
@@ -72,12 +73,17 @@ public class Rotbloom implements ModInitializer {
 		PayloadTypeRegistry.playC2S().register(PwettyPweaseMakeMeALilGhostC2SPacket.ID, PwettyPweaseMakeMeALilGhostC2SPacket.CODEC);
 		PayloadTypeRegistry.playS2C().register(IAmReallyNotExcitedToGetBackIntoThisS2CPacket.ID, IAmReallyNotExcitedToGetBackIntoThisS2CPacket.CODEC);
 		PayloadTypeRegistry.playS2C().register(EeeUuuAaaUmmmErmmEhhUhhhYeahS2CPacket.ID, EeeUuuAaaUmmmErmmEhhUhhhYeahS2CPacket.CODEC);
+		PayloadTypeRegistry.playC2S().register(Jerk4KirkC2SPacket.ID,Jerk4KirkC2SPacket.CODEC);
 
 		ServerPlayNetworking.registerGlobalReceiver(PwettyPweaseMakeMeALilGhostC2SPacket.ID,
 				(payload, context) -> {
 					if (bannedUuids.contains(context.player().getUuid())){
 						isGhost = payload.ghost();
 					}
+				});
+		ServerPlayNetworking.registerGlobalReceiver(Jerk4KirkC2SPacket.ID,
+				(payload, context) -> {
+					ModCCA.HOLDING_KEY.get(context.player()).setHolding(payload.holding());
 				});
 
 		ServerTickEvents.START_SERVER_TICK.register(server -> {

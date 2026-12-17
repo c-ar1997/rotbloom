@@ -21,6 +21,7 @@ import net.car.rotbloom.shaders.RotbloomShaderRenderer;
 import net.car.rotbloom.sound.ModSounds;
 import net.car.rotbloom.sound.instances.TranslatorSoundInstance;
 import net.car.rotbloom.util.ContextGetter;
+import net.car.rotbloom.util.ModModelPredicates;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -92,6 +93,7 @@ public class RotbloomClient implements ClientModInitializer {
         EntityModelLayerRegistry.registerModelLayer(ModModelLayers.ROTLING, RotlingModel::getTexturedModelData);
         EntityRendererRegistry.register(ModEntities.ROTLING, RotlingRenderer::new);
         BlockEntityRendererFactories.register(ModBlockEntities.SHADER_TEST_ENTITY, ShaderTestRenderer::new);
+        ModModelPredicates.registerModelPredicateProviders();
 
         EntityModelLayerRegistry.registerModelLayer(ModModelLayers.CHAINS, ChainsModel::getTexturedModelData);
         EntityRendererRegistry.register(ModEntities.CHAINS, ChainsRenderer::new);

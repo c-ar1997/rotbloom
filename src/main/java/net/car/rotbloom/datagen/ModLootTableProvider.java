@@ -25,7 +25,9 @@ public class ModLootTableProvider extends FabricBlockLootTableProvider {
         addDrop(ModBlocks.RITUAL);
         addDrop(ModBlocks.RUNE);
 
+        // rotstone
         addDrop(ModBlocks.ROTSTONE, block -> drops(ModBlocks.ROTSTONE,ModBlocks.COBBLED_ROTSTONE));
+        addDrop(ModBlocks.ROTSTONE_BRICKS);
         addDrop(ModBlocks.ROTTED_DIRT);
         // blightwood
         addDrop(ModBlocks.BLIGHTWOOD);

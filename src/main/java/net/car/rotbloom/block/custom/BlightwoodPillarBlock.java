@@ -42,7 +42,9 @@ public class BlightwoodPillarBlock extends PillarBlock {
                     if (player instanceof ServerPlayerEntity) {
                         Criteria.ITEM_USED_ON_BLOCK.trigger((ServerPlayerEntity)player, pos, stack);
                     }
-                    player.dropItem(ModItems.BLIGHTBARK);
+                    for (int i = 0; i < 4; i++){
+                        player.dropItem(ModItems.BLIGHTBARK);
+                    }
                     stack.damage(1, player, LivingEntity.getSlotForHand(player.getActiveHand()));
                     return ItemActionResult.success(world.isClient);
                 }
@@ -55,7 +57,9 @@ public class BlightwoodPillarBlock extends PillarBlock {
                     if (player instanceof ServerPlayerEntity) {
                         Criteria.ITEM_USED_ON_BLOCK.trigger((ServerPlayerEntity)player, pos, stack);
                     }
-                    player.dropItem(ModItems.BLIGHTBARK);
+                    for (int i = 0; i < 4; i++){
+                        player.dropItem(ModItems.BLIGHTBARK);
+                    }
                     stack.damage(1, player, LivingEntity.getSlotForHand(player.getActiveHand()));
                     return ItemActionResult.success(world.isClient);
                 }

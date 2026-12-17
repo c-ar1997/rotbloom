@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "blocks",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": {
+    "item": "rotbloom:cobbled_rotstone"
+  },
+  "result": {
+    "id": "rotbloom:rotstone"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "rotbloom:item/cooked_marshmallow"
+  }
+}

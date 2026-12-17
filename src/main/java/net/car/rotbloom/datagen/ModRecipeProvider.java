@@ -4,9 +4,12 @@ import net.car.rotbloom.block.ModBlocks;
 import net.car.rotbloom.item.ModItems;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
+import net.minecraft.block.Blocks;
+import net.minecraft.data.server.recipe.CookingRecipeJsonBuilder;
 import net.minecraft.data.server.recipe.RecipeExporter;
 import net.minecraft.data.server.recipe.ShapedRecipeJsonBuilder;
 import net.minecraft.data.server.recipe.ShapelessRecipeJsonBuilder;
+import net.minecraft.item.Items;
 import net.minecraft.recipe.Ingredient;
 import net.minecraft.recipe.book.RecipeCategory;
 import net.minecraft.registry.RegistryWrapper;
@@ -58,5 +61,17 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         createDoorRecipe(ModBlocks.BLIGHTBARK_DOOR,Ingredient.ofItems(ModBlocks.BLIGHTBARK_PLANKS))
                 .criterion(hasItem(ModBlocks.BLIGHTBARK_PLANKS),conditionsFromItem(ModBlocks.BLIGHTBARK_PLANKS)).offerTo(exporter);
         offerWallRecipe(exporter, RecipeCategory.BUILDING_BLOCKS, ModBlocks.BLIGHTBARK_TRAPDOOR, ModBlocks.BLIGHTBARK_PLANKS);
+        // rotstone
+        CookingRecipeJsonBuilder.createSmelting(Ingredient.ofItems(ModBlocks.COBBLED_ROTSTONE), RecipeCategory.BUILDING_BLOCKS, ModBlocks.ROTSTONE.asItem(), 0.1F, 200)
+                .criterion("has_cobblestone", conditionsFromItem(ModBlocks.COBBLED_ROTSTONE))
+                .offerTo(exporter);
+        offer2x2CompactingRecipe(exporter,RecipeCategory.BUILDING_BLOCKS,ModBlocks.ROTSTONE_BRICKS,ModBlocks.ROTSTONE);
+        ShapedRecipeJsonBuilder.create(RecipeCategory.FOOD,ModItems.MARSHMALLOW_STICK,1)
+                .input('#', Items.STICK)
+                .input('$', ModItems.MARSHMALLOW)
+                .pattern("$")
+                .pattern("#")
+                .criterion(hasItem(ModItems.MARSHMALLOW), conditionsFromItem(ModItems.MARSHMALLOW))
+                .offerTo(exporter);
     }
 }

@@ -39,7 +39,8 @@
 	},
 	"custom": {
 		"cardinal-components": [
-			"rotbloom:last_pos_key"
+			"rotbloom:last_pos_key",
+			"rotbloom:holding_key"
 		]
 	}
 }

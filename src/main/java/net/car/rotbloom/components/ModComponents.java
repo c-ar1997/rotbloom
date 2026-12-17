@@ -40,4 +40,10 @@ public class ModComponents {
             Identifier.of(Rotbloom.MOD_ID, "food_bonus"),
             ComponentType.<Integer>builder().codec(Codec.INT).build()
     );
+
+    public static final ComponentType<Integer> COOK_TICKS = Registry.register(
+            Registries.DATA_COMPONENT_TYPE,
+            Identifier.of(Rotbloom.MOD_ID, "cook_ticks"),
+            ComponentType.<Integer>builder().codec(Codec.INT).build()
+    );
 }

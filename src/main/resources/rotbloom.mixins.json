@@ -18,7 +18,6 @@
   "client": [
     "AbstractClientPlayerEntityMixin",
     "BipedEntityModelMixin",
-    "PlayerEntityMixin",
     "CapeFeatureRendererMixin",
     "ClientCommandSourceMixin",
     "EntityRendererDispatcherMixin",
@@ -28,7 +27,10 @@
     "InGameHudMixin",
     "ItemRendererAccessor",
     "ItemRendererMixin",
+    "MinecraftClientMixin",
     "ModelLoaderMixin",
+    "PlayerEntityMixin",
+    "PlayerEntityRendererMixin",
     "PlayerListHudMixin",
     "powers.ItemMixin"
   ],

@@ -56,7 +56,8 @@ public class ModModelProvider extends FabricModelProvider {
         blockStateModelGenerator.registerDoor(ModBlocks.BLIGHTBARK_DOOR);
         blockStateModelGenerator.registerOrientableTrapdoor(ModBlocks.BLIGHTBARK_TRAPDOOR);
 
-        blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.ROTSTONE);
+        blockStateModelGenerator.registerMirrorable(ModBlocks.ROTSTONE);
+        blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.ROTSTONE_BRICKS);
         blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.COBBLED_ROTSTONE);
 
     }

@@ -2,11 +2,10 @@ package net.car.rotbloom.item;
 
 import net.car.rotbloom.Rotbloom;
 import net.car.rotbloom.components.ModComponents;
-import net.car.rotbloom.item.custom.AncientSpyglass;
-import net.car.rotbloom.item.custom.ContractItem;
-import net.car.rotbloom.item.custom.LesserHarvestItem;
-import net.car.rotbloom.item.custom.RuneTranslator;
+import net.car.rotbloom.item.custom.*;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroupEntries;
+import net.minecraft.component.type.FoodComponent;
+import net.minecraft.component.type.FoodComponents;
 import net.minecraft.item.Item;
 import net.minecraft.item.SwordItem;
 import net.minecraft.registry.Registries;
@@ -26,7 +25,9 @@ public class ModItems {
     public static final Item BLIGHTBARK = registerItem("blightbark", new Item(new Item.Settings()));
 
     public static final Item RUNE_TRANSLATOR = registerItem("rune_translator", new RuneTranslator(new Item.Settings().rarity(Rarity.EPIC).component(ModComponents.IS_READING,false)));
-    public static final Item ANCIENT_SPYGLASS = registerItem("ancient_spyglass", new AncientSpyglass(new Item.Settings().rarity(Rarity.EPIC)));
+    public static final Item ANCIENT_SPYGLASS = registerItem("ancient_spyglass", new AncientSpyglass(new Item.Settings().rarity(Rarity.EPIC).maxCount(1)));
+    public static final Item MARSHMALLOW = registerItem("marshmallow", new Item(new Item.Settings().food(new FoodComponent.Builder().snack().nutrition(2).saturationModifier(0.1f).alwaysEdible().build())));
+    public static final Item MARSHMALLOW_STICK = registerItem("marshmallow_stick", new MarshmallowStickItem(new Item.Settings().maxCount(1).component(ModComponents.COOK_TICKS,0)));
 
     public static final Item LESSER_HARVEST = registerItem("lesser_harvest",
             new LesserHarvestItem(new Item.Settings().maxCount(1).rarity(Rarity.EPIC)));

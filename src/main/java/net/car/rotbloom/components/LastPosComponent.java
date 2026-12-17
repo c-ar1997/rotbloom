@@ -21,6 +21,11 @@ public class LastPosComponent implements LastPosComponentInterface, AutoSyncedCo
     }
 
     @Override
+    public void sync() {
+        ModCCA.LAST_POS_KEY.sync(this.pos);
+    }
+
+    @Override
     public void readFromNbt(NbtCompound tag, RegistryWrapper.WrapperLookup registryLookup) {
         this.pos = tag.getIntArray("last_pos");
     }

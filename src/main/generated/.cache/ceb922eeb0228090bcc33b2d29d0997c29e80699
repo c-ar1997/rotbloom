@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-15T00:14:08.9518087	rotbloom/Block Loot Tables
+// 1.21.1	2026-12-17T22:17:53.9464025	rotbloom/Block Loot Tables
 43c485ed10e19df2f5b8b907499f653d36253ef4 data\rotbloom\loot_table\blocks\rune.json
 dc9de5abf964a60051f366e8b03c457b6313ec90 data\rotbloom\loot_table\blocks\rotten_grass_block.json
 b51ffe7d81762b491488ad425daadb224c843a93 data\rotbloom\loot_table\blocks\small_husk.json
@@ -9,8 +9,8 @@ bcbc1be6ba0b3a3436c8d58972ba8b45dbdab8ec data\rotbloom\loot_table\blocks\blightb
 673b221baa8f10968ebb5eebb85f8d87cff6ccb9 data\rotbloom\loot_table\blocks\blightbark_door.json
 0090417caa1607f54d812998b04f4d0b57fd7cd1 data\rotbloom\loot_table\blocks\blightwood_button.json
 87a5f001394af5609ddb2d65f064ba4e1868e03f data\rotbloom\loot_table\blocks\blightwood_planks.json
-86e417fc4e919631bdd2326edd6c02b370b428c4 data\rotbloom\loot_table\blocks\tall_rotten_grass.json
 0e4d9761c6490b1db59fb7fedbd0252ad26651aa data\rotbloom\loot_table\blocks\blightbark_button.json
+86e417fc4e919631bdd2326edd6c02b370b428c4 data\rotbloom\loot_table\blocks\tall_rotten_grass.json
 601de7c337c397b8ca529ed08a51dc4972b91a90 data\rotbloom\loot_table\blocks\ritual.json
 1dbf9443b8b79c31cfd3b2db7536b9a45b4ea45f data\rotbloom\loot_table\blocks\blightbark_slab.json
 cb12cee3403c487c4d1caac96ea92a68597cd4d6 data\rotbloom\loot_table\blocks\rotten_dirt.json
@@ -24,6 +24,7 @@ ea3727c4276544fb260c6507efe06ae11ec002c4 data\rotbloom\loot_table\blocks\blightw
 59acea4a31ad20404dad27259a7c1bc7239a6f48 data\rotbloom\loot_table\blocks\rotten_grass.json
 aaeadb0f82cb75a3b4ded15eeef090c80ec28ae0 data\rotbloom\loot_table\blocks\blightwood_stairs.json
 40d0743104dc42ac78bc86b6bfd32a7c63c7e6ae data\rotbloom\loot_table\blocks\blightwood.json
+fcbe75ebbbafe9b6e12a87c77ce4e451dcbe1e04 data\rotbloom\loot_table\blocks\rotstone_bricks.json
 21f674790b4718eade53c56ae017729d976b15e3 data\rotbloom\loot_table\blocks\stripped_blightwood.json
 19e5352fe3e036f9d3991798d18bc08fdfd16232 data\rotbloom\loot_table\blocks\stripped_blightwood_log.json
 4a3ecb493dd799170f9bd6eed92ff90f0dd9cfb2 data\rotbloom\loot_table\blocks\blightwood_pressure_plate.json
